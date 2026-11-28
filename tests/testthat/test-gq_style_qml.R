@@ -29,8 +29,8 @@ test_that("every file has an index row", {
 
 test_that("index keys are the same normalization the registry uses", {
   # Two independent slugifiers have to agree for a groups.csv key to reach a
-  # QML: gq's normalize_layer_name() and rfp's slugify(). They do today, on all
-  # 53 layer names including the one that begins with a space. Nothing enforces
+  # QML: gq's normalize_layer_name() and the upstream's slugify(). They do today,
+  # on every layer name, including the one that begins with a space. Nothing enforces
   # that they keep agreeing, so pin it rather than assume it.
   #
   # Covers EVERY row, which is the point. An earlier cut scoped past 9 rows the
@@ -132,9 +132,10 @@ test_that("gq_style_qml returns a readable path to the layer's style", {
 })
 
 test_that("gq_style_qml serves the trail style extraction produced, not the donor", {
-  # rfp carries two trail QMLs: the indexed trails.qml the generator extracted
-  # from the templates, and osm.trail.qml, the #41 donor hand-committed a day
-  # before the store had an index. They differ in bytes. Only the first is real.
+  # The upstream carried two trail QMLs: the indexed trails.qml the generator
+  # extracted from the templates, and osm.trail.qml, the #41 donor hand-committed
+  # a day before the store had an index. Only the first is real, and the upstream
+  # has since deleted the donor; gq must never have served it.
   expect_equal(basename(gq_style_qml("trails")), "trails.qml")
   expect_error(gq_style_qml("osm_trail"), "No QML for layer_key")
   expect_error(gq_style_qml("osm.trail"), "No QML for layer_key")

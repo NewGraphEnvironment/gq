@@ -339,7 +339,7 @@ four `f_*` columns, and a NULL there leaves the layer unstyled.
 
 #### QML corpus (`inst/styles/`)
 
-- `vector/<layer_key>.qml` — 50 shared vector styles
+- `vector/<layer_key>.qml` — 53 shared vector styles
 - `vector/overrides/<template>/<layer_key>.qml` — the 3 layers whose symbology
   genuinely differs between templates; everything else is shared
 - `raster/`, `services/` — 1 raster, 6 WMS/xyz basemaps
@@ -355,13 +355,15 @@ too many.
 #### Registry sources (`inst/registry/`)
 
 - `reg_main.json` — master merged registry (single source of truth)
-- `reg_qgis_restoration.json` — extracted from restoration QGIS project (48 layers) by
+- `reg_qgis_restoration.json` — extracted from restoration QGIS project (50 layers) by
   `data-raw/reg_extract_restoration.R`. A transcript of the template, so a name the
   template carries wrong is corrected in the build, never here. Last extracted from the
-  template repo's v0.94.0+3 (#103; its template is unchanged since v0.93.0); a gated test in `test-vendored_currency.R` re-extracts
+  template repo 2026-11-28, from its template change after v0.99.0 that adds the park layers and drops the stream styles' data-defined colour, before that change merged upstream; a gated test in `test-vendored_currency.R` re-extracts
   and compares. The fish passage registry was deleted in #102: nothing read it and
   nothing could regenerate it (#85).
-- `reg_custom.csv` — hand-curated styles for layers without QGIS source.
+- `reg_custom.csv` — hand-curated styles for layers without QGIS source, and for
+  `old_growth_management_areas` and `national_park`, whose rows override the style
+  the template gained in 2026-11.
   Only `layer_key` and `type` are required; an absent column reads as empty. A
   classified line takes its per-class style from the stroke columns and a `dash`
   column, in the extractor's key names, so both routes write one vocabulary

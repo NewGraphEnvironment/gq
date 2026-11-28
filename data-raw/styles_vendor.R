@@ -52,11 +52,10 @@ stem <- function(p) sub("[.]qml$", "", basename(p))
 
 # --- vector: enumerate from the index, never from the filesystem --------------
 #
-# rfp's store carries vector/osm.trail.qml, which is tracked but has NO index
-# row — the gq#41 trail donor, hand-added by an internal issue the day before the store
-# gained an index, superseded by the generated trails.qml. rfp's own guard walks
-# index -> file only, so a stray file is invisible to it. Globbing the directory
-# would silently vendor a file whose name is not even slug-shaped.
+# The upstream store once carried vector/osm.trail.qml, tracked but with NO
+# index row (the gq#41 trail donor, superseded by the generated trails.qml).
+# The upstream guard walks index -> file only, so a stray file is invisible to
+# it. Globbing the directory would silently vendor such a file.
 idx <- utils::read.csv(file.path(src, "vector", "index.csv"),
                        stringsAsFactors = FALSE, strip.white = FALSE)
 
@@ -109,8 +108,8 @@ if (length(missing) > 0) {
        call. = FALSE)
 }
 
-# The direction rfp's guard does not walk. An unindexed file is either a
-# leftover (osm.trail.qml) or a style nobody can reach; both want a decision.
+# The direction the upstream guard does not walk. An unindexed file is either a
+# leftover (as osm.trail.qml was) or a style nobody can reach; both want a decision.
 on_disk <- c(
   file.path("vector", paste0(stem(Sys.glob(file.path(src, "vector", "*.qml"))),
                              ".qml")),
@@ -120,15 +119,9 @@ on_disk <- c(
 # Declared exceptions, each with a reason. An ignored entry without one is a
 # backlog note pretending to be a decision, and it gets re-litigated every time
 # someone reads this. Anything NOT named here still aborts.
-orphans_known <- c(
-  # The gq#41 trail donor, lifted from the Roads - DRA symbology and committed
-  # by an internal issue (7caeeeb, 2026-08-22) one day before an internal issue gave the store an
-  # index. Once spliced into both templates the generator re-extracted it as the
-  # indexed trails.qml, which is what gq vendors; this one is the superseded
-  # input. Not slug-shaped either ("osm.trail", not "osm_trail"). Tracked as
-  # An internal issue — drop this entry once that lands.
-  "vector/osm.trail.qml"
-)
+orphans_known <- character(0)
+# Empty since the upstream deleted vector/osm.trail.qml, the gq#41 trail donor
+# that was the one entry here.
 orphans <- setdiff(setdiff(on_disk, rel), orphans_known)
 if (length(orphans) > 0) {
   stop(

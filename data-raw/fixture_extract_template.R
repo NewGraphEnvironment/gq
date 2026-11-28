@@ -4,6 +4,10 @@
 #   bcrestoration_mobile.qgs, each chosen for one thing the extractor reads
 #   (#103): label field, expression and weight (#6), multi-layer symbols (#24),
 #   layer opacity and a data-defined colour (#38), rule-based labelling.
+#   Cut from the template at v0.99.0 or earlier: its streams lost their
+#   data-defined colour in the change after it, so a re-cut from a later
+#   template drops the one real-QGIS case color_data_defined() is tested on
+#   (test-gq_qgs_extract.R). Point `qgs` at that version to re-cut.
 # tests/testthat/fixtures/bcfishpass_excerpt.qlr: two layers from bcfishpass's
 #   bcfishpass_30k.qlr, to pin that a layer definition file parses (#23).
 #
@@ -64,7 +68,7 @@ tpl <- c(
   "Roads - FTEN",                   # layerOpacity 0.7; rule-based labelling, 2 rules
   "Roads - DRA",                    # categorized casing; mergeLines, minFeatureSize
   "Stream labels",                  # line placement, mergeLines
-  "streams_salmon"                  # data-defined colour over a categorized renderer
+  "streams_salmon"                  # data-defined colour over a categorized renderer (v0.99.0 or earlier)
 )
 doc <- xml2::read_xml(qgs)
 layers_keep(doc, tpl)
