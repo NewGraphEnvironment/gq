@@ -50,7 +50,7 @@ forms[forms$form_type == "monitoring_fish_passage", c("form_type", "layer_key")]
 
 # which forms rfp has styled, and which are still undecided
 forms$layer_key[is.na(forms$color)]
-#> [1] "form_fhap"        "form_fish_sample" "form_monitoring" 
+#> character(0)
 
 # the subset the shipped templates actually carry
 intersect(forms$layer_key, gq_group_layers("Forms")$layer_key)

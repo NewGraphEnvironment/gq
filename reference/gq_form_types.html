@@ -38,7 +38,7 @@ roster of map layers."><meta property="og:image" content="https://newgraphenviro
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>The roster of Mergin survey forms</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/gq/blob/v0.25.0/R/gq_forms.R" class="external-link"><code>R/gq_forms.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NewGraphEnvironment/gq/blob/main/R/gq_forms.R" class="external-link"><code>R/gq_forms.R</code></a></small>
       <div class="d-none name"><code>gq_form_types.Rd</code></div>
     </div>
 
@@ -87,7 +87,7 @@ symbology for a form whose appearance nobody has decided.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># which forms rfp has styled, and which are still undecided</span></span></span>
 <span class="r-in"><span><span class="va">forms</span><span class="op">$</span><span class="va">layer_key</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">forms</span><span class="op">$</span><span class="va">color</span><span class="op">)</span><span class="op">]</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "form_fhap"        "form_fish_sample" "form_monitoring" </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> character(0)</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># the subset the shipped templates actually carry</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/sets.html" class="external-link">intersect</a></span><span class="op">(</span><span class="va">forms</span><span class="op">$</span><span class="va">layer_key</span>, <span class="fu"><a href="gq_group_layers.html">gq_group_layers</a></span><span class="op">(</span><span class="st">"Forms"</span><span class="op">)</span><span class="op">$</span><span class="va">layer_key</span><span class="op">)</span></span></span>
