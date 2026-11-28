@@ -1,7 +1,6 @@
 #' Read form_types.csv
 #' @noRd
-read_form_types_csv <- function() {
-  path <- system.file("registry", "form_types.csv", package = "gq")
+read_form_types_csv <- function(path = system.file("registry", "form_types.csv", package = "gq")) {
   if (path == "") stop("form_types.csv not found - reinstall gq")
   utils::read.csv(path, stringsAsFactors = FALSE, na.strings = c("", "NA"))
 }

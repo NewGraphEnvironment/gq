@@ -41,8 +41,10 @@
   0/0.
 - **A categorized renderer's `<source-symbol>` is a template, not drawn.**
 - **An active data-defined colour that fails to parse is ignored.** The template's
-  streams carry `CASE WHEN "model_access_st" IN () …` with every list empty: QGIS reports
-  `hasParserError()` and draws the category colours.
+  streams carried `CASE WHEN "model_access_st" IN () …` with every list empty: QGIS
+  reported `hasParserError()` and drew the category colours. The template dropped the
+  expression in its change after v0.99.0 (re-vendored 2026-11-28), so the shipped stream
+  layers no longer carry the `note` that flagged it; the fixture still does.
 - **A `.qlr` keeps its layers as `<maplayer>` too**, with `<layername>`, so one reader
   serves both. A PostgreSQL source names its table as `table="schema"."name"`, not
   `|layername=`.

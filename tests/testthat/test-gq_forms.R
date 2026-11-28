@@ -91,24 +91,34 @@ test_that("the roster carries only spatial forms", {
   expect_true(all(c("form_edna", "form_tree") %in% f$layer_key))
 })
 
-test_that("an unstyled form reads as NA, and some forms are styled", {
-  # gq does not invent symbology for a form rfp has not styled. Pinning that
-  # needs BOTH halves: without the second expectation a roster where every
-  # colour was lost to a parsing bug would pass the first.
+test_that("an unstyled form reads as NA, and today every form is styled", {
+  # gq does not invent symbology for a form the upstream has not styled. A
+  # form with no style reads as NA in both columns, and a roster where every
+  # colour was lost to a parsing bug fails the named list below.
   f <- gq_form_types()
 
-  expect_true(any(is.na(f$color)))
   expect_true(any(!is.na(f$color)))
   expect_true(all(is.na(f$color) == is.na(f$symbol)))
 
-  # The forms rfp has registered without deciding an appearance. Named, because
-  # this is the list rfp's form-styling issue asks to shrink -- when it does,
-  # this fails and says so rather than silently tracking whatever is currently
-  # unstyled. It shrank once already when rfp styled eDNA (gq#94).
-  expect_setequal(
-    f$layer_key[is.na(f$color)],
-    c("form_fhap", "form_fish_sample", "form_monitoring")
-  )
+  # The forms registered upstream without a decided appearance. Named, so that
+  # a change fails and says so rather than silently tracking whatever is
+  # currently unstyled. It shrank when eDNA was styled (gq#94), and emptied
+  # when fhap, fish_sample and monitoring were.
+  expect_setequal(f$layer_key[is.na(f$color)], character(0))
+})
+
+test_that("an empty symbol and colour read as NA, not as empty strings", {
+  # No shipped form is unstyled today, so the NA rule is held on a fixture
+  # written in the vendored file's own shape: a styled row and an unstyled one.
+  shipped <- readLines(system.file("registry", "form_types.csv", package = "gq"))
+  unstyled <- sub('"point","[^"]*","[^"]*",', '"point","","",', shipped[2])
+  expect_false(identical(unstyled, shipped[2]))
+  path <- withr::local_tempfile(fileext = ".csv")
+  writeLines(c(shipped[1:2], unstyled), path)
+
+  f <- read_form_types_csv(path)
+  expect_identical(is.na(f$color), c(FALSE, TRUE))
+  expect_identical(is.na(f$symbol), c(FALSE, TRUE))
 })
 
 test_that("every form the templates ship is in the roster", {

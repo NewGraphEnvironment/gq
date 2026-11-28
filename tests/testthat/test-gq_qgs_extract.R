@@ -275,7 +275,9 @@ test_that("the shipped registry carries the railway ticks, MoTi casing and FTEN 
   expect_equal(layers$moti_major_structures$casing, list(color = "#000000", width = 2.06))
   op <- vapply(layers$roads_ften$classification$classes, function(x) x$opacity %||% NA_real_, 1)
   expect_true(all(op == 0.7))
-  expect_match(layers$streams_salmon$note, "data-defined")
+  # The upstream stream styles no longer carry an active data-defined colour,
+  # so the flag the excerpt test above pins is absent from the shipped layers.
+  for (k in c("streams_salmon", "streams_st", "streams_bt")) expect_null(layers[[k]]$note, label = k)
 })
 
 test_that("the halo is read from the nested <text-buffer>", {

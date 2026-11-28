@@ -1,3 +1,7 @@
+# gq (development version)
+
+- The restoration registry and the form roster are re-vendored from the upstream field templates. The template now carries `old_growth_management_areas` and `national_park`, whose `reg_custom.csv` styles still win in `reg_main.json`, so nothing a map draws changes. The three stream layers lose their `note` that an active data-defined colour overrode their classes, because the template no longer has one, and `form_types.csv` gives `form_fhap`, `form_fish_sample` and `form_monitoring` the symbol and colour they now ship with. The QML corpus is re-vendored with them: `gq_style_qml()` returns the new park and stream styles, and gains `landcover_change_from`, `landcover_change_to` and `tree_cover_change`.
+
 # gq 0.25.0
 
 - **`gq_mapgl_basemap(basemap = "esri_satellite")` draws Esri World Imagery (#123),** the service the registry already names `esri_satellite` ("Esri Satellite" in the QGIS templates), so a web map can show the ground beneath its layers. It is keyless, with the service's own credit after "Powered by Esri", as `"esri_topo"` has. Its `maxzoom` is 18: over BC's land the service has zoom 18 nearly everywhere, and where a zoom is missing it answers with a grey "Map data not yet available" tile. Zoom 18 is missing north of about 59.15 N east of about 134 W and over parts of the open sea, where a view at zoom 16.5 or more shows grey tiles.

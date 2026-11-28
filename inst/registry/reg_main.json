@@ -124,6 +124,31 @@
         }
       }
     },
+    "old_growth_management_areas": {
+      "type": "polygon",
+      "source_layer": "whse_land_use_planning.rmp_ogma_non_legal_current_svw",
+      "fill": {
+        "color": "#4daf4a",
+        "opacity": 0.2
+      },
+      "stroke": {
+        "color": "#4daf4a",
+        "width": 0.46,
+        "opacity": 1
+      }
+    },
+    "national_park": {
+      "type": "polygon",
+      "source_layer": "whse_admin_boundaries.clab_national_parks",
+      "fill": {
+        "color": "#639b5f",
+        "opacity": 0.161
+      },
+      "stroke": {
+        "color": "#33a02c",
+        "width": 1
+      }
+    },
     "land_ownership": {
       "type": "polygon",
       "source_layer": "whse_cadastre.pmbc_parcel_fabric_poly_svw",
@@ -1214,8 +1239,7 @@
             "label": "Accessible; remediated; intermittent"
           }
         }
-      },
-      "note": "colour has an active data-defined expression (fillColor/outlineColor): QGIS draws its colour instead of these wherever it evaluates"
+      }
     },
     "streams_st": {
       "type": "line",
@@ -1389,8 +1413,7 @@
             "label": "Accessible; remediated; intermittent"
           }
         }
-      },
-      "note": "colour has an active data-defined expression (fillColor/outlineColor): QGIS draws its colour instead of these wherever it evaluates"
+      }
     },
     "streams_bt": {
       "type": "line",
@@ -1564,8 +1587,7 @@
             "label": "Accessible; remediated; intermittent"
           }
         }
-      },
-      "note": "colour has an active data-defined expression (fillColor/outlineColor): QGIS draws its colour instead of these wherever it evaluates"
+      }
     },
     "stream_labels": {
       "type": "line",
@@ -1784,31 +1806,6 @@
           "color": "white",
           "width": 0.4
         }
-      }
-    },
-    "old_growth_management_areas": {
-      "type": "polygon",
-      "source_layer": "whse_land_use_planning.rmp_ogma_non_legal_current_svw",
-      "fill": {
-        "color": "#4daf4a",
-        "opacity": 0.2
-      },
-      "stroke": {
-        "color": "#4daf4a",
-        "width": 0.46,
-        "opacity": 1
-      }
-    },
-    "national_park": {
-      "type": "polygon",
-      "source_layer": "whse_admin_boundaries.clab_national_parks",
-      "fill": {
-        "color": "#639b5f",
-        "opacity": 0.161
-      },
-      "stroke": {
-        "color": "#33a02c",
-        "width": 1
       }
     },
     "habitat_lateral": {

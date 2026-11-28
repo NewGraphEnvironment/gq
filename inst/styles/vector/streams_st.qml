@@ -219,18 +219,7 @@
           <data_defined_properties>
             <Option type="Map">
               <Option name="name" type="QString" value=""/>
-              <Option name="properties" type="Map">
-                <Option name="fillColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-                <Option name="outlineColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-              </Option>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
           </data_defined_properties>
@@ -324,18 +313,7 @@
           <data_defined_properties>
             <Option type="Map">
               <Option name="name" type="QString" value=""/>
-              <Option name="properties" type="Map">
-                <Option name="fillColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-                <Option name="outlineColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-              </Option>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
           </data_defined_properties>
@@ -711,18 +689,7 @@
           <data_defined_properties>
             <Option type="Map">
               <Option name="name" type="QString" value=""/>
-              <Option name="properties" type="Map">
-                <Option name="fillColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-                <Option name="outlineColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-              </Option>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
           </data_defined_properties>
@@ -863,18 +830,7 @@
           <data_defined_properties>
             <Option type="Map">
               <Option name="name" type="QString" value=""/>
-              <Option name="properties" type="Map">
-                <Option name="fillColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-                <Option name="outlineColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-              </Option>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
           </data_defined_properties>
@@ -1250,18 +1206,7 @@
           <data_defined_properties>
             <Option type="Map">
               <Option name="name" type="QString" value=""/>
-              <Option name="properties" type="Map">
-                <Option name="fillColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-                <Option name="outlineColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-              </Option>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
           </data_defined_properties>
@@ -1590,18 +1535,7 @@
           <data_defined_properties>
             <Option type="Map">
               <Option name="name" type="QString" value=""/>
-              <Option name="properties" type="Map">
-                <Option name="fillColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-                <Option name="outlineColor" type="Map">
-                  <Option name="active" type="bool" value="true"/>
-                  <Option name="expression" type="QString" value="CASE WHEN &quot;model_access_st&quot; IN () THEN '#129bdb' WHEN &quot;model_access_st&quot; IN () THEN '#ff9f85' WHEN &quot;model_access_st&quot; IN () THEN '#ff6b6b' ELSE '#ff9f85' END"/>
-                  <Option name="type" type="int" value="3"/>
-                </Option>
-              </Option>
+              <Option name="properties"/>
               <Option name="type" type="QString" value="collection"/>
             </Option>
           </data_defined_properties>
