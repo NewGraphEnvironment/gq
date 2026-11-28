@@ -728,8 +728,9 @@ spawn idles instead of completing.
 Subagent output is evidence, not verdict: acting on a wrong finding and dismissing a late
 review wholesale both happen. **Cheap probe first, then act.** Reproduce the claim before you fix it
 and before you dismiss it: a finding you cannot reproduce is one you do not yet understand.
+Probe a quoted source by reading the passage around the quote, not by finding it.
 
-*5 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*6 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 ### Fan out inside one process
 
@@ -813,8 +814,8 @@ another. **The tell is agreement with no independent derivation.** Ask of each
 restatement: what did its author read? Prose repeats; code does not, so the discriminating
 check is almost always to read the thing the prose describes.
 
-- **A search engine's summary is not a source:** fetch the document it names and find the
-  sentence, or attribute the claim to the snippet.
+- **A search engine's summary is not a source:** fetch the document it names and read the
+  sentence's passage, or attribute the claim to the snippet.
 - **Derive every number in a release note from the artifact it describes**, not the issue.
 - **For "you can tell X by looking at Y", check that Y separates X from not-X.**
 - **A carve-out is a number too:** run the check over the population before writing it.
@@ -822,7 +823,7 @@ check is almost always to read the thing the prose describes.
   is stale, grep for the sentence, not the file.
 - **Treat `every`, `each`, `all N`, `nothing else`, `roughly doubles` and `between X and Y`
   as words to check:** walk the per-member evidence before writing the quantifier. When review
-  keeps finding them, list every quantified or inherited claim with a measured verdict
+  keeps finding them, list every claim the diff wrote or changed and each copy of a fact it changed, with a measured verdict
   (`code-check.md`, "A guard's scope, escape hatches, and remedies").
 
 *93 lines of evidence for this rule are in `conventions/agent-operations.md`.*
@@ -891,7 +892,7 @@ somewhere. Fetch, sync, harvest, backup, source, register, publish. **A function
 in two places is worse than it existing in neither**, and **check what the *architecture*
 says, not just what exists**: an issue that already assigned the boundary settles it.
 
-*26 lines of evidence for this rule are in `conventions/agent-operations.md`.*
+*27 lines of evidence for this rule are in `conventions/agent-operations.md`.*
 
 #### The storage version: one store is not the world
 
@@ -1544,7 +1545,7 @@ For a `no visible binding` lint on a constant added on this branch, check `exist
 `expect_snapshot()` **skips on CRAN**, and `testthat` treats a non-interactive run as CRAN by default.
 
 ### testthat counts an uncaught error under `error`, not `failed`
-Count `r$failed > 0 | r$error` over `r <- as.data.frame(testthat::test_file(f))`, never `failed` alone, and count skips from a `ProgressReporter`'s `n_skip`, never from the frame.
+Count `r$failed > 0 | r$error` over `r <- as.data.frame(testthat::test_file(f))`, never `failed` alone, and skips from a `ProgressReporter`'s `n_skip`, not the frame.
 
 ### A `skip_if_not()` skips only its own `test_that()` block
 Before blaming a failure, or its absence, on a skip, find the `test_that()` block the skip sits in.
@@ -1562,10 +1563,10 @@ Passing `info =` to `expect_gt`, `expect_lt`, `expect_gte` or `expect_lte` is an
 Chunk labels must be unique **within a document**.
 
 ### `R CMD build` ships every top-level directory not in `.Rbuildignore`
-- Internal coordination directories — `comms/`, `research/`, `planning/`, `dev/` — land in the tarball and therefore in the library of anyone installing from GitHub.
+- Internal coordination directories (`comms/`, `research/`, `planning/`, `dev/`) land in the tarball and so in the library of anyone installing from GitHub.
 
 ### `R CMD build` ships the `.git` FILE when you build from a worktree
-A package built from a `git worktree` ships `.git` (a file holding the developer's absolute path), because R excludes only a `.git` directory; list `^\.git$` in `.Rbuildignore`.
+A package built from a `git worktree` ships `.git` (a file holding the developer's absolute path); list `^\.git$` in `.Rbuildignore`.
 
 ### Shiny serves a dependency's whole `src`
 Give an `htmlDependency` a `src` holding only its files: Shiny ignores `all_files`.
@@ -1588,20 +1589,20 @@ A column fetched through DBI does not arrive as the base type its SQL type sugge
 ### A value compared as `::text` in SQL has PostgreSQL's spelling, not R's
 Write native types from R and cast once in SQL.
 
-### arrow dplyr backend: no grouped slice — bridge to duckdb
+### arrow in R: grouped slice needs the duckdb bridge, and `col_select` is tidy-evaluated
 - arrow's dplyr backend errors on grouped `slice_max`/`slice_min` (`arrow_not_supported("Slicing grouped data")`).
 
 ### as.POSIXct on a Date pins UTC midnight; on a character it uses the machine zone
 Construct instants explicitly: a `Date` always becomes UTC midnight whatever `tz =` says, and a character with no zone is read in the machine's zone, so pass `tz =` at parse time.
 
 ### as.POSIXct on character infers ONE format for the whole vector
-- `as.POSIXct(x)` on a character vector picks a single format by finding the first candidate that parses **every** element — and `strptime` **ignores trailing characters**.
+- `as.POSIXct(x)` on a character vector picks one format, the first that parses **every** element, and `strptime` **ignores trailing characters**.
 
 ### Inserting a helper between a roxygen block and its function rebinds `@export`
 - roxygen2 attaches a block to **whatever object follows it**.
 
 ### open_dataset(unify_schemas = TRUE) requires aligned types
-- Cross-prefix/file schema unification only merges what types allow: `timestamp[us, tz=UTC]` will not merge with naked `timestamp[us]`, `Grade: string` not with `Grade: double`.
+- Cross-prefix/file schema unification only merges what types allow: `timestamp[us, tz=UTC]` will not merge with naked `timestamp[us]`.
 
 ### duckdb larger-than-memory dedup: shard the work — settings won't save you
 - duckdb's **window operator** (QUALIFY row_number ...) does not spill enough to survive big partitions (OOM'd an 8 GB limit on a ~124M-row input).
@@ -1616,7 +1617,7 @@ Construct instants explicitly: a `Date` always becomes UTC midnight whatever `tz
 Keep `drop = FALSE` on the scale and give the layer a named `show.legend` that also sets `FALSE` for each other legend.
 
 ### `paste()` with a zero-length argument returns length ONE, not zero
-`paste0("x", character(0))` is `"x"`, so a key built per element gains one phantom member when the vector is empty; guard the empty case before building keys.
+`paste0("x", character(0))` is `"x"`, so a key built per element gains a phantom member for an empty vector; guard that case.
 
 ### `strsplit()` drops a trailing empty field, so a trailing separator vanishes
 Leading empties survive and trailing ones do not, which is what makes it hard to reason about from memory.
@@ -1682,10 +1683,10 @@ Pass `format = "html"` to `knitr::kable()` whenever its `table.attr` must reach 
 All three measured on R 4.5, all three met inside one 800-line script (drift#67).
 
 ### `stats::mad()` is already scaled to an SD
-Use `stats::mad(x)` itself as the robust standard deviation: its default `constant = 1.4826` already scales it, so multiplying by 1.4826 again inflates the SD by half.
+Use `stats::mad(x)` itself as the robust SD: its default `constant = 1.4826` already scales it, so multiplying by 1.4826 again inflates it by half.
 
 ### A design matrix does not hold everything a formula says
-Refuse an `offset()` or `|` your design matrix loses (`attr(terms(f), "offset")`, `all.names(f)`), and say which covariate functions `predict()` re-evaluates.
+Refuse an `offset()` or `|` your design matrix loses (`attr(terms(f), "offset")`, `all.names(f)`), and say what `predict()` re-evaluates.
 
 ### `deparse(body(f))` excludes formal defaults, so a body scan cannot see a default
 A guard that scans function bodies for a forbidden literal is blind to that literal in a **signature**.
@@ -1828,6 +1829,12 @@ Join a URL with `paste(base, key, sep = "/")` or `file.path()`, never `fs::path(
 ### R's default curl user-agent fails on canada.ca, and the error names HTTP/2, not the agent
 Set a user-agent on every R fetch of a `canada.ca` page, because R's default fails there with an HTTP/2 error that never mentions the agent.
 
+### `utils::URLencode()` returns its input unchanged once it holds any `%xx`
+Encode a URL's raw-unsafe characters with an encoder of your own: `URLencode()` does nothing to a partly encoded string.
+
+### `curl`'s `timeout` handle option drops the fraction of a second
+Pass `timeout_ms = round(seconds * 1000)` to `curl::new_handle()`, not `timeout = seconds`, whenever the limit can be fractional.
+
 ### `climr::downscale()` returns its reference-period row even with `return_refperiod = FALSE`
 Keep only the observed series (`DATASET == "<obs_ts_dataset>"`, four-digit `PERIOD`) before averaging climr output over years.
 
@@ -1835,7 +1842,7 @@ Keep only the observed series (`DATASET == "<obs_ts_dataset>"`, four-digit `PERI
 Assert a `function(...)` mock's argument names against the real callee's `formals()`.
 
 ### `expect_message(regexp = "...$")` never matches, because `message()` appends `"\n"`
-The condition message carries the trailing newline, so an end anchor fails and the test reports "did not throw a message" even though the message printed.
+The condition message carries the trailing newline, so an end anchor fails and the test reports "did not throw a message" though it printed.
 
 ### `load_all()` refuses an installed dependency below the `Imports:` floor, so measure old-against-new from a frozen worktree
 Run the old-dependency side of a before/after comparison from a `git worktree` of the pre-bump commit.
@@ -1871,10 +1878,10 @@ Keep helper and ad hoc scripts out of `data/`, which pkgload treats as package d
 Resolve NA before an `ifelse()` whose result must keep a type (`blocked <- !is.na(blocked) & blocked`), or use `dplyr::if_else(..., missing = )`.
 
 ### `sub()` takes one replacement, not one per element
-Paste a per-element suffix on instead (`paste0(sub("]$", "", x), suffix)`): a `replacement` longer than one is used as its first element everywhere, with only a warning.
+Paste a per-element suffix on instead (`paste0(sub("]$", "", x), suffix)`): a `replacement` longer than one is used as its first element, with only a warning.
 
 ### `officer::body_replace_all_text()` misses a phrase that spans Word runs
-Replace whole paragraphs, not phrases inside them: officer matches within one text run, and Word splits a paragraph into runs wherever formatting or editing history changes.
+Replace whole paragraphs, not phrases inside them: officer matches within one text run, and Word splits a paragraph into runs wherever formatting changes.
 
 ### Fill an xlsx template through its sheet XML, not openxlsx's `saveWorkbook()`
 Write the input cells into the sheet XML with xml2 and re-zip, so only the parts you edit change.
@@ -1900,7 +1907,7 @@ Tool-level traps in bash, sed, git and `gh`, and in the host toolchain those com
 *Index only: each rule's heading and first sentence. The full text is soul's `conventions/code-check-shell.md`; read it before writing or reviewing code in its area. `/code-check` loads it in full.*
 
 ### `git diff a..b` compares TIPS; a change on `a` shows up as the branch's
-Use three-dot `git diff a...b` for what a branch changed; two-dot compares the tips, so changes that landed on `a` show up as the branch's, inverted.
+Use three-dot `git diff a...b` for what a branch changed; two-dot compares the tips, so changes landed on `a` show up inverted.
 
 ### git pathspec excludes: use the long form
 - `:!path` is short-form magic, and git keeps parsing magic characters after the `!`.
@@ -1972,13 +1979,13 @@ Pass the flag that names the question you mean.
 Normalise a numeric string once (digits only and at most 9 of them, then `x=$((10#$x))`, then a bounded range).
 
 ### `wait` with no argument waits for every background job in the shell
-Wait on the PIDs you started (`wait "$pid"`), because a bare `wait` also blocks on every other background job in the shell.
+Wait on the PIDs you started (`wait "$pid"`), because a bare `wait` also blocks on every other background job.
 
 ### `if ! cmd; then rc=$?` captures the negation, not the command
 Inside the branch, `$?` is the status of the `!` compound — which is **0 by construction**, because the negation succeeded.
 
 ### A `pgrep -f` waiter matches a waiter's command line, so it never exits
-Wait on a PID with `while ps -p "$PID" >/dev/null 2>&1; do sleep 30; done`, never on `pgrep -f "job"`, whose pattern matches a waiting loop's command line so it never exits.
+Wait on a PID with `while ps -p "$PID" >/dev/null 2>&1; do sleep 30; done`, never on `pgrep -f "job"`, whose pattern matches the waiting loop itself.
 
 ### `timeout` is GNU coreutils — a portable deadline
 An assertion around something that might hang can only pass or hang, never fail (`code-check.md`, "Restore the bug and prove the guard fires").
@@ -1990,7 +1997,7 @@ Probe `s3api head-bucket` then `head-object`: only a 404 from a reachable bucket
 Verify an upload by comparing each object's ETag with its file, trying for a multipart ETag every part size that gives its part count.
 
 ### A verification command can be shadowed by a shell function or alias
-- The shell is initialized from the user's profile, so `diff`, `grep`, `ls`, `cat` and friends may resolve to a wrapper rather than the binary you assume.
+- The shell loads the user's profile, so `diff`, `grep`, `ls` and `cat` may resolve to a wrapper, not the binary you assume.
 
 ### `pwd` keeps typed case; key on `env pwd -P`
 Key on `env pwd -P`.
@@ -2020,7 +2027,7 @@ Two traps from seeding one repo out of another's history (2026-09-02), both sile
 A tool upgrade across the fleet can remove a capability without reporting failure.
 
 ### An Excel save driven by AppleScript can report success while the file keeps the old version
-Read the saved file back from disk (readxl or openpyxl) before every commit, never trusting the save's return, and keep to one editor at a time.
+Read the saved file back from disk (readxl or openpyxl) before every commit, never the save's return, and keep to one editor.
 
 ### An amd64-only image needs `--platform`, and it works on your machine because it is cached
 Pass `--platform` to `docker run` for an amd64-only image.
@@ -2041,13 +2048,13 @@ Write `n=$(grep -c …) || n=0`, never `|| echo 0` inside the substitution.
 Test a `substr()` slice with `==`, never with `~`, `match()` or `sub()`.
 
 ### macOS `sed` dies on an invalid byte, and GNU sed misparses it
-Parse logs with `LC_ALL=C sed`: a regex that scans an invalid UTF-8 byte exits 1 on macOS and misparses silently with GNU sed.
+Parse logs with `LC_ALL=C sed`: invalid UTF-8 exits 1 on macOS and misparses silently with GNU sed.
 
 ### A variable in a sed replacement is parsed, so its `\` and `&` are not literal
-Never interpolate data into the replacement half of `sed "s#…#$var#"`: sed reads `\(` as `(`, and `&` as the whole match, so the line written is not the value held.
+Never interpolate data into the replacement half of `sed "s#…#$var#"`: sed reads `\(` as `(` and `&` as the whole match.
 
 ### A fetch can fail and still deliver the commit, so when you need an object, test the object
-When the goal is a specific commit, resolve its sha first (`git ls-remote`) and test `git cat-file -e "$sha^{commit}"` after the fetch rather than the fetch's exit status.
+When the goal is a specific commit, resolve its sha first (`git ls-remote`) and test `git cat-file -e "$sha^{commit}"`, not the fetch's exit status.
 
 ### A default `GIT_SSH_COMMAND` outranks the machine's own ssh choice
 Supply a default ssh command only when `GIT_SSH_COMMAND`, `core.sshCommand` and `GIT_SSH` are all unset.
@@ -2065,10 +2072,10 @@ Count instead: `while :; do left=0; for i in $ids; do done_yet "$i" || left=$((l
 Write `cd "$D" || exit 1` (or `cd "$D" && …`), never `cd "$D"; …`.
 
 ### macOS `/bin/bash` 3.2 quote-matches a heredoc inside `$( )`, so an apostrophe in the body is a syntax error
-Pass multi-line text through a file (`--body-file`, `-F`), never a heredoc inside `$( )`, and open each `case` pattern inside `$( )` with `(`.
+Pass multi-line text through a file (`--body-file`, `-F`), never a heredoc inside `$( )`; open each `case` pattern there with `(`.
 
 ### A skill's bash blocks run as separate calls, and its `$` + digits are replaced by its arguments
-Open every block after the first with guards on what it inherits: re-set its variables, confirm the path is the expected tree, and refuse edits or commits the previous block did not check.
+Open every block after the first with guards: re-set its variables, confirm the tree, and refuse edits or commits the previous block did not check.
 
 ### An apostrophe in a `${VAR:?message}` inside double quotes is an unterminated quote
 Keep apostrophes out of the message of a `"${VAR:?…}"` guard.
@@ -2080,7 +2087,7 @@ Keep apostrophes out of comments inside an `awk '…'`, `sed '…'` or `python3 
 After a rejected push, read the remote ref before concluding anything: `git fetch -q origin && git merge-base --is-ancestor HEAD origin/<branch>`.
 
 ### Over Tailscale SSH to a Mac, `ssh` exits 0 whatever the remote command returned
-Never branch on the exit status of `ssh <mac-host> cmd` when the host serves Tailscale SSH: test what the command prints, or move the loop to the remote side and gate on its output.
+Never branch on the exit status of `ssh <mac-host> cmd` over Tailscale SSH: test what the command prints, or move the loop to the remote side and gate on its output.
 
 ### awk `==` compares version strings as numbers, so `1.1` matches `1.10`
 Compare a field to a version as strings, `($i "") == (v "")`.
@@ -2165,6 +2172,9 @@ The obvious way to feed WKB into a canonicalizer is a `is.raw(x)` branch that he
 ### sf: `st_join(largest = TRUE)` ignores the join predicate
 `st_join(largest = TRUE)` matches by intersection area whatever `join =` says, and drops zero-area geometries, so point and line overlays cannot use it.
 
+### A point on a polygon edge can test outside on arm64 and inside on amd64
+Where a point can lie on an edge, use `ST_DWithin(p, geom, 0)` and break ties explicitly: `ST_Intersects` and `ST_Covers` differed between arm64 and amd64.
+
 ### sf: name validation must account for the geometry column
 - The active geometry column is a named entry in `names(x)`, but its name is **not fixed**.
 
@@ -2187,7 +2197,7 @@ GDAL accepts a UTC offset in a GeoPackage `DATETIME` and silently drops it, retu
 A `.qgs` carries each layer's style **inside** its `<maplayer>` node — the sidecar's children are copied in when the layer is declared.
 
 ### A QGIS value map's empty choice is a fixed GUID value; its `<NULL>` label is editable
-When reading a value map's choices from a `.qml` or `.qgs`, drop QGIS's empty choice by its value, `{2839923C-8B7D-419E-B84B-CA2FE9B80EC7}`, not by its `<NULL>` label, which a form author can edit.
+When reading a value map's choices from a `.qml` or `.qgs`, drop QGIS's empty choice by its value, `{2839923C-8B7D-419E-B84B-CA2FE9B80EC7}`, not its editable `<NULL>` label.
 
 ### A GeoPackage is a SQLite database, and that leaks in three ways
 Writing to one directly (a `layer_styles` row, an attribute fix) is a plain `INSERT` and needs no GDAL.
@@ -2238,7 +2248,7 @@ Rotating a polygon by multiplying its whole vertex matrix — `xy %*% rot` — l
 A `levels`/`col` pair is not a value-to-colour mapping.
 
 ### terra: `wrap()` carries the tempfile basename in `varnames`, so a committed artifact churns
-Set `varnames` and `longnames` before `wrap()` or writing a raster produced with `filename = tempfile()`, or the random tempfile basename makes a committed artifact change on every run.
+Set `varnames` and `longnames` before `wrap()` or writing a raster produced with `filename = tempfile()`, or its random basename makes a committed artifact churn.
 
 ### `terra::plot()` leaves the device in a state where a keyword-placed `legend()` draws nothing
 `graphics::legend("topleft", …)` after a `terra::plot()` or `terra::plotRGB()` **silently draws nothing** — no error, no warning, and the rest of the figure renders normally.
@@ -2292,7 +2302,7 @@ Pass a SpatRaster through as is (`if (inherits(x, "SpatRaster")) x else terra::r
 Rasterise in memory and then `writeRaster(datatype = …)`, and cast an integer raster to float (`x * 1`) before `terra::project()`.
 
 ### GDAL's `average` warp across a rotated CRS weights the wrong pixels; average in the target CRS instead
-To take class fractions or means from a fine grid in one CRS onto a coarse grid in another, resample nearest onto a grid aligned with the target and `fact` times finer (`terra::disagg(terra::rast(target), fact)`), then `terra::aggregate(fact, mean)`.
+To move class fractions or means from a fine grid onto a coarser grid in another CRS, resample nearest onto a grid aligned with the target and `fact` times finer, then `terra::aggregate(fact, mean)`.
 
 ### `terra::densify()` on lon/lat follows great circles, so a raster extent's parallel edges bow poleward
 Pass `flat = TRUE` (with the interval in degrees) when densifying a lon/lat extent before projecting it.
@@ -2301,7 +2311,7 @@ Pass `flat = TRUE` (with the interval in degrees) when densifying a lon/lat exte
 Query a large AOI by its convex hull, re-sign items before each tile, and give `datetime` explicit times (`…T00:00:00Z/…T23:59:59Z`).
 
 ### gdalcubes records only a failed image OPEN; check `chunk_status`, and know what it misses
-Read the `chunk_status` variable of every `write_ncdf()` output with ncdf4 and abort on any value other than 0 or the netCDF int fill, and abort after the call returns on the R warning `could not be added to output`.
+Read the `chunk_status` variable of every `write_ncdf()` output with ncdf4 and abort on any value but 0 or the int fill, and on the warning `could not be added to output` once the call returns.
 
 ### `gdalcubes::cube_view()` reads an aggregation or resampling it does not know as a default, with no error
 Validate `aggregation` and `resampling` against sets measured by round-tripping each value through `cube_view()`, not against `?cube_view`.
@@ -2328,7 +2338,7 @@ Read a factor raster's codes from a copy with its levels stripped (`levels(y) <-
 Treat any warning during a read whose completeness matters as a failed read: wrap it in `withCallingHandlers(st_read(...), warning = function(w) stop(...))`, retry, then stop.
 
 ### `terra::project()` over a remote strip-organised TIFF issues a range request per strip, so download it first
-Check `gdalinfo` for `Block=<width>x1` before reading a remote raster through `/vsicurl/`, and where it is strip-organised (one row per block, no overviews) download the whole file to a tempfile and read that.
+Check `gdalinfo` for `Block=<width>x1` before reading a remote raster through `/vsicurl/`, and where it is strip-organised download the whole file to a tempfile and read that.
 
 ### LidarBC tiles can carry an undeclared nodata of -3.4e38, which a mean takes as data
 Clamp a LidarBC DEM or DSM to plausible elevations before any aggregate: `terra::clamp(r, -100, 5000, values = FALSE)`.
@@ -2376,7 +2386,7 @@ Trust a `Range` GET's `206`, not a HEAD's `Accept-Ranges`, and refuse a `200` (t
 Pad a label slice by half a cell (`sel(latitude=slice(60.05, 47.95))`, not `slice(60, 48)`) and assert the cell count of the result before fetching anything.
 
 ### `terra::cells(r, lines, touches = FALSE)` gives each line's own cells, so a shared cell can belong to both
-Take per-feature cell membership from `terra::cells(r, terra::vect(x), touches = FALSE)`, which returns an `ID` (row of `x`) and `cell` for exactly the cells `rasterize(touches = FALSE)` burns.
+Take per-feature cell membership from `terra::cells(r, terra::vect(x), touches = FALSE)`, which returns `ID` and `cell` for exactly the cells `rasterize(touches = FALSE)` burns.
 
 ### A Freshwater Atlas main stem's downstream end lies on the receiving river's centreline, not at the confluence
 Do not use the `DOWNSTREAM_ROUTE_MEASURE = 0` point of a tributary's main stem as its mouth on the ground.
@@ -2400,7 +2410,7 @@ Select main flow with `edge_type IN (1000, 1050, 1200, 1250, 1450)`, and test wh
 Never take a side channel's area (edge type 1100, 1150, 1300 or 1350) from `fwa_streams_watersheds_lut`, and check a mouth segment's polygon has its own `wscode_ltree`.
 
 ### A relation between FWA watershed codes is not a place
-A placement derived from watershed codes needs an independent check before it is trusted: a relation between watershed codes says which watersheds are related, not which polygon a segment touches.
+A placement derived from watershed codes needs an independent check before it is trusted: codes say which watersheds are related, not which polygon a segment touches.
 
 ### terra: `focal(na.rm = TRUE)` drops NA cells from the vote, so where you fill NA around a filter changes its output
 Fill NA with the value you mean (`ifel(is.na(x), 0L, x)`) **before** a `focal()` majority or min/max filter, not after it, whenever those cells should count.
@@ -2483,7 +2493,7 @@ General, and not an instance of a mechanism above.
 Try a persistent setting's per-process override before changing the setting.
 
 ### Adopting Existing Config
-When importing config from one location into a canonical one (legacy `~/.bash_profile` → dotfiles repo, old script's env → repo, another project's `settings.json` → soul):
+When importing config into a canonical location (a legacy `~/.bash_profile` into dotfiles, another project's `settings.json` into soul):
 
 ### Test the cold/create path of idempotent code, not just the warm no-op
 - Idempotent provisioning code has a **cold** path that creates and a **warm** path that finds the artifact present and skips.
@@ -2533,7 +2543,7 @@ When the published site **is** the repository — GitHub Pages serving `docs/`, 
 - Passwords with special chars (`'`, `"`, `$`, `!`) break naive shell quoting
 
 ### Gitleaks pre-commit hook
-Configuration patterns and false-positive handling for the `gitleaks` pre-commit hook (kdot's Brewfile ships `gitleaks` + `pre-commit`; cyclops standardizes the hook):
+Configuration patterns and false-positive handling for the `gitleaks` pre-commit hook:
 
 ### "Public bucket" ≠ listable: GetObject vs ListBucket
 - A bucket policy granting only `s3:GetObject` on `bucket/*` makes exact-key fetches public but NOT listing.
@@ -3129,7 +3139,7 @@ Skip planning for single-file edits, quick fixes, or tasks with obvious next ste
 
    The thing reviewers catch that self-probing does not is **interop**. Ask the consumer.
 
-*39 lines of evidence for this rule are in `conventions/planning.md`.*
+*42 lines of evidence for this rule are in `conventions/planning.md`.*
 
 4. **Lock naming before the baseline** — If naming feedback surfaces during planning (legacy filename, inconsistency with an existing file family), fold the rename into the convention + task_plan BEFORE the baseline commit, not as a follow-up. Pre-baseline it's free; retrofitting after implementation cascades (measured: `build_exec_pdf.R` → `run_pagedown_exec_summary.R` locked in pre-baseline meant zero downstream rework).
 5. **Commit the plan** — After Plan-agent review + fixes. This is the baseline.
@@ -3836,10 +3846,10 @@ Make each heading a question the reader brings, in their order, within any secti
 State the finding, with its numbers, in a sentence or two before any method, so a reader who stops there has the right answer.
 
 ### Orient the reader in one sentence per place
-Say where each place is by the river it joins and the nearest town with a compass direction, checked against the Freshwater Atlas, and show the places on regional maps with keymaps.
+Place each site by the river it joins and the nearest town with a compass direction, checked against the Freshwater Atlas, on regional maps with keymaps.
 
 ### Write each article to stand alone
-Never use a sibling article as the reference point: describe each method, bar and comparison on its own terms, and carry the sentence the reader needs rather than the sibling's figure or paragraph.
+Describe each method, bar and comparison on its own terms, never by a sibling article, and carry the sentence the reader needs rather than the sibling's figure or paragraph.
 
 ### A number says what it is of, in the sentence that carries it
 Write a difference of two shares in percentage points, and a transformed value as what it means.
@@ -3857,16 +3867,16 @@ Name a quantity by what it does for the reader ("the score; lower is better"), a
 Write chinook salmon, coho and steelhead in lower case in prose and captions: it is our house style.
 
 ### Choose the form that lands with the reader
-Pick a sentence, table, figure or map by which one tells the reader the story fastest, and judge it by its effect on the reader, not by a preference for prose.
+Pick a sentence, table, figure or map by which tells the reader the story fastest, judged by its effect on the reader, not a preference for prose.
 
 ### A sentence beside a table says what it shows, never what it holds
-Say the pattern beside a figure or table and leave its values to it: restated medians, shares and month names are read twice, and a statistic the table does not hold has no source on the page.
+Say the pattern beside a figure or table and leave its values to it: a restated value is read twice, and one the table lacks has no source on the page.
 
 ### A caption names every mark the figure draws
 When a figure gains a mark, its caption gains a phrase, or the new mark reads as one the caption already names.
 
 ### Define, read and cite every statistic you name
-Give every statistic an article names, at the table that carries it, what it compares, how to read its values, a source, and a published rating scale beside the values where one exists.
+At the table that carries a statistic, say what it compares, how to read its values and its source, with a published rating scale where one exists.
 
 ### Cut what serves the authors
 Remove what the authors needed and the reader does not: parity with superseded products, paths to internal research, and how a decision was reached.
@@ -3875,16 +3885,16 @@ Remove what the authors needed and the reader does not: parity with superseded p
 Describe each weakness in one sentence about what the product does, with no advice on working around it beyond the product's own rule.
 
 ### State each claim by the code's definition
-Describe a set the code defines by that definition, never by its best-known member or a nearby proxy, or the sentence and its guard cover the proxy, not the set.
+Describe a set the code defines by that definition, never by its best-known member or a proxy, or the sentence and its guard cover the proxy, not the set.
 
 ### Check that each guard covers the set its sentence names
-Give each claim a guard over the whole set its sentence names, at the precision written, and re-read the guard whenever the sentence moves or is reworded, as "State each claim by the code's definition" asks of the sentence.
+Guard each claim over the whole set its sentence names, at the precision written, and re-read the guard whenever the sentence moves or is reworded.
 
 ### When explaining a decision, list every check and the way it points
 Count the checks from the data, not the conclusion, give each its direction, and call a choice the evidence did not make a decision.
 
 ### Name, link and cite the software
-Cite every package an article uses inline at its first mention, ours included, data to its publisher and each claim to the page that says it, from one `.bib` of Zotero entries and the packages' own `citation()`.
+Cite each package inline at first mention, ours included, data to its publisher and each claim to its page, from one `.bib` of Zotero entries and `citation()`.
 
 ### Measure the simplification
 Report word and line counts before and after a rewrite, against the forecast, and name what set the floor.
@@ -3892,14 +3902,17 @@ Report word and line counts before and after a rewrite, against the forecast, an
 ### Lead with what the product does and why it matters
 Open every public piece with what the product does for the reader and why it matters, before anything about how it was made.
 
+### Write shared work as one team, and fence nothing off
+Where work is shared outside the organisation, write "we" as everyone doing it, say who does what once, and state needs and offers without assigning any part of the work.
+
 ### Let visuals carry the story where they land better
-Put the story in a map, figure or table whenever the reader takes it in faster there than from prose, and keep the prose to what the visual cannot say.
+Put the story in a map, figure or table when the reader takes it in faster than from prose, and keep the prose to what the visual cannot say.
 
 ### Show one case before the statistic that counts cases
-Show what an effect does in one case, a figure or a worked example, before the table that counts how often it happens, and say in the table's lead-in why the count matters.
+Show an effect in one case, a figure or worked example, before the table counting how often it happens, and say in its lead-in why the count matters.
 
 ### Review a rendered article where the reader will read it
 Offer the rendered page in a form that opens on a phone, before the merge, without being asked.
 
 ### Cut any number or caveat that does not change what the reader understands
-Drop a number, a precision or a caveat that leaves the reader's understanding of the product where it was, because detail the reader does not need walls them off.
+Drop a number, a precision or a caveat that leaves the reader's understanding where it was: detail the reader does not need walls them off.
