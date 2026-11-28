@@ -1,6 +1,6 @@
 # Changelog
 
-## gq (development version)
+## gq 0.25.1
 
 - The restoration registry and the form roster are re-vendored from the
   upstream field templates. The template now carries
