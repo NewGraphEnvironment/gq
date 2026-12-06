@@ -1,6 +1,6 @@
 # Changelog
 
-## gq (development version)
+## gq 0.25.2
 
 - The theme roster is re-vendored from the upstream field templates,
   whose presets no longer name the four xyz basemaps (`bing_aerial`,
