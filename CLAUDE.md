@@ -410,7 +410,7 @@ too many.
   rfp checkout, never against an installed rfp, which is routinely behind. CI has
   no rfp, so the check that runs on every change belongs in rfp's CI (gq#78).
 - `themes.csv` — per-layer visibility presets, keyed `template,theme,layer_key,visible`
-  (268 rows, 9 template-theme pairs), extracted by `data-raw/reg_extract_themes.R`
+  (232 rows, 9 template-theme pairs), extracted by `data-raw/reg_extract_themes.R`
 - `form_types.csv` — the Mergin form roster, vendored from rfp's
   `inst/lookups/rfp_form_types.csv` by `data-raw/reg_extract_form_types.R`.
   Non-spatial child tables (`cabin_visit_pebble`, `edna_sample`, `tree_visit`) are excluded; `symbol` and

@@ -7,7 +7,7 @@
 # trims it, so a group gq declares but the template lacks does not exist in a new
 # project and gets hand-added at whatever position the person is standing in --
 # which is the END of the tree. Tree order is draw order, so the group renders
-# beneath `Base - misc`, which holds four opaque xyz basemaps the themes turn on.
+# beneath `Base - misc`, which holds four opaque xyz basemaps a crew can turn on.
 # A field user lost a floodplain that way, and a second lost a trails layer whose
 # labels drew but whose lines did not. See gq#66.
 #
