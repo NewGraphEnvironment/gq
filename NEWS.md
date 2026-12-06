@@ -1,3 +1,7 @@
+# gq (development version)
+
+- The theme roster is re-vendored from the upstream field templates, whose presets no longer name the four xyz basemaps (`bing_aerial`, `esri_satellite`, `esri_world_topo`, `google_satellite`). On the phone a basemap listed off in a theme still drew, so a theme now lists a basemap only where it switches one on, and no template theme does. `themes.csv` goes from 268 to 232 rows. The basemaps are still layers of both templates, and the opaque-basemap guard now asserts that no preset names one.
+
 # gq 0.25.1
 
 - The restoration registry and the form roster are re-vendored from the upstream field templates. The template now carries `old_growth_management_areas` and `national_park`, whose `reg_custom.csv` styles still win in `reg_main.json`, so nothing a map draws changes. The three stream layers lose their `note` that an active data-defined colour overrode their classes, because the template no longer has one, and `form_types.csv` gives `form_fhap`, `form_fish_sample` and `form_monitoring` the symbol and colour they now ship with. The QML corpus is re-vendored with them: `gq_style_qml()` returns the new park and stream styles, and gains `landcover_change_from`, `landcover_change_to` and `tree_cover_change`.

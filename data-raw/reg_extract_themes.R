@@ -20,8 +20,10 @@
 #
 # Run for gq#88, against rfp 0.76.0, after rfp re-saved the presets to
 # carry the other three xyz basemaps and `Trails` present-and-off: 268 rows over
-# 9 template-theme pairs. Last run for gq#100, against rfp 0.93.0: byte-identical
-# to that output.
+# 9 template-theme pairs. Run for gq#100, against rfp 0.93.0: byte-identical
+# to that output. Last run against the upstream templates' basemap change, which
+# took all four xyz basemaps out of all nine presets (a basemap listed off still
+# drew on the phone): 232 rows over 9 template-theme pairs.
 #
 # Provenance note: the rfp version used is printed on each run and recorded in
 # the commit message rather than in the CSV. read.csv() sets comment.char = "",
