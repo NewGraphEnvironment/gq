@@ -121,9 +121,6 @@ does.
 ``` r
 
 library(tmap)
-#> Registered S3 method overwritten by 'stars':
-#>   method                  from
-#>   st_interpolate_aw.stars sf
 
 # Pad the watershed's bbox to the canvas aspect so the map fills the page.
 bbox <- gq_bbox_aspect(bittner_wsd, asp = 7 / 6)

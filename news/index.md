@@ -1,5 +1,16 @@
 # Changelog
 
+## gq (development version)
+
+- The theme roster is re-vendored from the upstream field templates,
+  whose presets no longer name the four xyz basemaps (`bing_aerial`,
+  `esri_satellite`, `esri_world_topo`, `google_satellite`). On the phone
+  a basemap listed off in a theme still drew, so a theme now lists a
+  basemap only where it switches one on, and no template theme does.
+  `themes.csv` goes from 268 to 232 rows. The basemaps are still layers
+  of both templates, and the opaque-basemap guard now asserts that no
+  preset names one.
+
 ## gq 0.25.1
 
 - The restoration registry and the form roster are re-vendored from the

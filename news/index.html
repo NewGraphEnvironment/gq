@@ -34,9 +34,13 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/NewGraphEnvironment/gq/blob/v0.25.1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/NewGraphEnvironment/gq/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="gq-development-version">gq (development version)<a class="anchor" aria-label="anchor" href="#gq-development-version"></a></h2>
+<ul><li>The theme roster is re-vendored from the upstream field templates, whose presets no longer name the four xyz basemaps (<code>bing_aerial</code>, <code>esri_satellite</code>, <code>esri_world_topo</code>, <code>google_satellite</code>). On the phone a basemap listed off in a theme still drew, so a theme now lists a basemap only where it switches one on, and no template theme does. <code>themes.csv</code> goes from 268 to 232 rows. The basemaps are still layers of both templates, and the opaque-basemap guard now asserts that no preset names one.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.25.1" id="gq-0251">gq 0.25.1<a class="anchor" aria-label="anchor" href="#gq-0251"></a></h2>
 <ul><li>The restoration registry and the form roster are re-vendored from the upstream field templates. The template now carries <code>old_growth_management_areas</code> and <code>national_park</code>, whose <code>reg_custom.csv</code> styles still win in <code>reg_main.json</code>, so nothing a map draws changes. The three stream layers lose their <code>note</code> that an active data-defined colour overrode their classes, because the template no longer has one, and <code>form_types.csv</code> gives <code>form_fhap</code>, <code>form_fish_sample</code> and <code>form_monitoring</code> the symbol and colour they now ship with. The QML corpus is re-vendored with them: <code><a href="../reference/gq_style_qml.html">gq_style_qml()</a></code> returns the new park and stream styles, and gains <code>landcover_change_from</code>, <code>landcover_change_to</code> and <code>tree_cover_change</code>.</li>
