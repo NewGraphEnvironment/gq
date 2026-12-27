@@ -25,3 +25,5 @@
 ^\.idea$
 ^Thumbs\.db$
 ^CITATION\.cff$
+^\.pre-commit-config\.yaml$
+^\.gitleaks\.toml$
