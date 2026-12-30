@@ -56,8 +56,8 @@ with
 
 For a layer gq ships a QML for, prefer
 [`gq_style_qml()`](https://newgraphenvironment.github.io/gq/reference/gq_style_qml.md):
-that file is what QGIS itself wrote, and carries what this function does
-not write (labels, multi-layer symbols, casing, scale-dependent
+that file is QGIS's own format in full, and carries what this function
+does not write (labels, multi-layer symbols, casing, scale-dependent
 rendering). This function writes only what the registry holds, less
 those.
 

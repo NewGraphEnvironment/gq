@@ -1,5 +1,17 @@
 # Changelog
 
+## gq (development version)
+
+- [`gq_style_qml()`](https://newgraphenvironment.github.io/gq/reference/gq_style_qml.md)
+  returns two more QGIS styles
+  ([\#133](https://github.com/NewGraphEnvironment/gq/issues/133)).
+  `fire_perimeters_offline` is for the province’s current fire
+  perimeters held as a local layer: a fire marked `Out` is a thin grey
+  outline and every other fire is red, one with an unknown or missing
+  status included. `dem_steep_identify` is a polygon style that draws
+  nothing, laid over a terrain-class raster so a tap finds a feature to
+  describe.
+
 ## gq 0.25.2
 
 - The theme roster is re-vendored from the upstream field templates,

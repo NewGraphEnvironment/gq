@@ -446,4 +446,4 @@ reg <- gq_reg_merge(gq_reg_main(), gq_reg_read("registry.json"))
 For QGIS itself, the registry is not the route: it models the properties
 tmap and MapLibre can draw.
 [`gq_style_qml()`](https://newgraphenvironment.github.io/gq/reference/gq_style_qml.md)
-returns the path to the QML style QGIS authored, with everything intact.
+returns the path to the QGIS style file itself, with everything intact.

@@ -75,7 +75,7 @@ gq_tmap_classes(reg, "crossings_pscis_assessment")$values
 
 For QGIS itself,
 [`gq_style_qml()`](https://newgraphenvironment.github.io/gq/reference/gq_style_qml.md)
-returns the path to the style file QGIS wrote, with nothing lost in
+returns the path to the QGIS style file itself, with nothing lost in
 translation. A layer defined in your own registry CSV gets a QML from
 [`gq_qgis_style()`](https://newgraphenvironment.github.io/gq/reference/gq_qgis_style.md),
 which

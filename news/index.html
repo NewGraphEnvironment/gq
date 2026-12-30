@@ -38,6 +38,11 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="gq-development-version">gq (development version)<a class="anchor" aria-label="anchor" href="#gq-development-version"></a></h2>
+<ul><li>
+<code><a href="../reference/gq_style_qml.html">gq_style_qml()</a></code> returns two more QGIS styles (<a href="https://github.com/NewGraphEnvironment/gq/issues/133" class="external-link">#133</a>). <code>fire_perimeters_offline</code> is for the province’s current fire perimeters held as a local layer: a fire marked <code>Out</code> is a thin grey outline and every other fire is red, one with an unknown or missing status included. <code>dem_steep_identify</code> is a polygon style that draws nothing, laid over a terrain-class raster so a tap finds a feature to describe.</li>
+</ul></div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.25.2" id="gq-0252">gq 0.25.2<a class="anchor" aria-label="anchor" href="#gq-0252"></a></h2>
 <ul><li>The theme roster is re-vendored from the upstream field templates, whose presets no longer name the four xyz basemaps (<code>bing_aerial</code>, <code>esri_satellite</code>, <code>esri_world_topo</code>, <code>google_satellite</code>). On the phone a basemap listed off in a theme still drew, so a theme now lists a basemap only where it switches one on, and no template theme does. <code>themes.csv</code> goes from 268 to 232 rows. The basemaps are still layers of both templates, and the opaque-basemap guard now asserts that no preset names one.</li>
 </ul></div>

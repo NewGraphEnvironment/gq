@@ -73,8 +73,10 @@ QGIS Server / QWC2, or a <code>layer_styles</code> table.</p>
 
 
 <dl><dt id="arg-layer-key">layer_key<a class="anchor" aria-label="anchor" href="#arg-layer-key"></a></dt>
-<dd><p>Layer key, as used by <code><a href="gq_groups.html">gq_groups()</a></code> and the registry (e.g.
-<code>"lake"</code>). See <code><a href="gq_groups.html">gq_groups()</a></code> for the roster.</p></dd>
+<dd><p>Layer key (e.g. <code>"lake"</code>). A layer of the project templates
+has the key <code><a href="gq_groups.html">gq_groups()</a></code> and the registry use. The full roster, with the
+styles no template layer uses, is <code>index.csv</code> in
+<code>system.file("styles", package = "gq")</code>.</p></dd>
 
 
 <dt id="arg-template">template<a class="anchor" aria-label="anchor" href="#arg-template"></a></dt>
@@ -90,12 +92,12 @@ shared style is returned.</p></dd>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>Unlike every other gq export, this returns a <strong>file path</strong> rather than a list
-or a data frame. The QML is shipped as-is, byte-for-byte what QGIS wrote, so
+    <p>This returns a <strong>file path</strong> rather than a list or a data frame. The QML is
+shipped as-is, byte for byte as the upstream style store holds it, so
 handing back a path lets the caller copy it, read it, or write it into a
 <code>layer_styles</code> row without gq re-serializing it and introducing drift.</p>
 <p>Styles are shared across project templates unless a template genuinely
-diverges — measured upstream, 3 layers of 53 do. Passing <code>template</code> returns
+diverges — measured upstream, 3 layers do. Passing <code>template</code> returns
 that template's override when one exists and the shared style otherwise, so
 naming a valid template is always safe. An unknown template name errors
 rather than falling back, since a silent fallback would hand back the shared
