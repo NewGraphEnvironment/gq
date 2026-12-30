@@ -63,7 +63,7 @@ styles_rel <- function(row) {
 #' `layer_styles` row without gq re-serializing it and introducing drift.
 #'
 #' Styles are shared across project templates unless a template genuinely
-#' diverges — measured upstream, 3 layers of 53 do. Passing `template` returns
+#' diverges — measured upstream, 3 layers do. Passing `template` returns
 #' that template's override when one exists and the shared style otherwise, so
 #' naming a valid template is always safe. An unknown template name errors
 #' rather than falling back, since a silent fallback would hand back the shared

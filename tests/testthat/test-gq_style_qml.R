@@ -75,7 +75,7 @@ test_that("the corpus holds only styles the templates actually use", {
     c("bing_aerial", "esri_satellite", "esri_world_topo",
       "fire_perimeters_current", "frep_rip2021_mar2022", "google_satellite")
   )
-  # The three rfp ships today that no template uses. Redundant against the
+  # Three that rfp ships and no template uses. Redundant against the
   # positive pins above and kept as the named regression: these are the styles
   # the vendoring script reports skipping, so a change here says which one moved.
   expect_false(any(c("airphoto_gray", "dem_hillshade", "dem_turbo") %in%

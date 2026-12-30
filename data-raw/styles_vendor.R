@@ -181,20 +181,20 @@ unindexed <- do.call(rbind, lapply(c("raster", "services"), function(dir_name) {
   }
 
   # Reported rather than fatal: rfp legitimately ships raster styles the
-  # templates do not use. Three today — airphoto_gray, dem_hillshade, dem_turbo.
+  # templates do not use. The message below names them.
   #
   # The skip rule is absence from the template roster, NOT membership in
   # rfp_raster_styles(). Those are different sets and it matters:
-  # rfp_raster_styles() serves four, and the fourth is habitat_lateral, which a
-  # template DOES use and which gq therefore vendors as its one raster. All
-  # three skipped styles happen to back that roster, whose
+  # rfp_raster_styles() also serves habitat_lateral, which a template DOES use
+  # and which gq therefore vendors as its one raster. The skipped styles all
+  # happen to back that roster, whose
   # renderer/companion/stretch dimension gq models none of — context for what
   # they are for, not the reason they are dropped.
   #
   # dem_hillshade and dem_turbo are the only two files in the store that open
   # with <map-layer-style-manager> rather than <flags> (measured 2026-09-20,
   # `grep -rl` across all 66 store QMLs). airphoto_gray is an ordinary <flags>
-  # QML. None of the three is gq's to ship, for the roster reason above.
+  # QML. None of the skipped styles is gq's to ship, for the roster reason above.
   #
   # Why those two differ in shape is rfp's business, not gq's — nothing here
   # reads it, and the skip rule above is the roster. rfp explains it in one
