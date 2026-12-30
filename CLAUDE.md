@@ -339,7 +339,7 @@ four `f_*` columns, and a NULL there leaves the layer unstyled.
 
 #### QML corpus (`inst/styles/`)
 
-- `vector/<layer_key>.qml` — 53 shared vector styles
+- `vector/<layer_key>.qml` — 55 shared vector styles
 - `vector/overrides/<template>/<layer_key>.qml` — the 3 layers whose symbology
   genuinely differs between templates; everything else is shared
 - `raster/`, `services/` — 1 raster, 6 WMS/xyz basemaps

@@ -1,3 +1,7 @@
+# gq (development version)
+
+- `gq_style_qml()` returns two more QGIS styles (#133). `fire_perimeters_offline` is for the province's current fire perimeters held as a local layer: a fire marked `Out` is a thin grey outline and every other fire is red, one with an unknown or missing status included. `dem_steep_identify` is a polygon style that draws nothing, laid over a terrain-class raster so a tap finds a feature to describe.
+
 # gq 0.25.2
 
 - The theme roster is re-vendored from the upstream field templates, whose presets no longer name the four xyz basemaps (`bing_aerial`, `esri_satellite`, `esri_world_topo`, `google_satellite`). On the phone a basemap listed off in a theme still drew, so a theme now lists a basemap only where it switches one on, and no template theme does. `themes.csv` goes from 268 to 232 rows. The basemaps are still layers of both templates, and the opaque-basemap guard now asserts that no preset names one.
