@@ -1,4 +1,4 @@
-# gq (development version)
+# gq 0.26.0
 
 - `gq_style_qml()` returns two more QGIS styles (#133). `fire_perimeters_offline` is for the province's current fire perimeters held as a local layer: a fire marked `Out` is a thin grey outline and every other fire is red, one with an unknown or missing status included. `dem_steep_identify` is a polygon style that draws nothing, laid over a terrain-class raster so a tap finds a feature to describe.
 
