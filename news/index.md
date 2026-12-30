@@ -1,6 +1,6 @@
 # Changelog
 
-## gq (development version)
+## gq 0.26.0
 
 - [`gq_style_qml()`](https://newgraphenvironment.github.io/gq/reference/gq_style_qml.md)
   returns two more QGIS styles
