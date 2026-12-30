@@ -324,8 +324,8 @@ form, lossless — multi-layer symbols, casing and overlay, labelling, per-class
 dash. Registry for tmap and mapgl; QML for anything speaking to QGIS (Desktop,
 Mergin, QGIS Server / QWC2, a `layer_styles` table).
 
-Unlike every other export it returns a **file path**, so a caller can copy or
-read the bytes QGIS wrote without gq re-serializing them.
+It returns a **file path**, so a caller can copy or read the upstream store's
+bytes without gq re-serializing them.
 
 - `gq_qgis_style(layer_or_reg, name, field, path)` — a QML built from a registry layer
 - `gq_gpkg_style_write(gpkg, layer, styles, default)` — QMLs into a GeoPackage's `layer_styles`
