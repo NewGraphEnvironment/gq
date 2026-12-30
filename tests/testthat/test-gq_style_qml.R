@@ -42,7 +42,7 @@ test_that("index keys are the same normalization the registry uses", {
   expect_equal(normalize_layer_name(idx$layer), idx$layer_key)
 })
 
-test_that("the corpus holds only styles the templates actually use", {
+test_that("the raster and service styles are only those the templates use", {
   # rfp ships raster styles no template references; vendoring globbed the
   # directory at first and took them, and resolves against rfp's roster now.
   #
@@ -75,9 +75,9 @@ test_that("the corpus holds only styles the templates actually use", {
     c("bing_aerial", "esri_satellite", "esri_world_topo",
       "fire_perimeters_current", "frep_rip2021_mar2022", "google_satellite")
   )
-  # Three that rfp ships and no template uses. Redundant against the
-  # positive pins above and kept as the named regression: these are the styles
-  # the vendoring script reports skipping, so a change here says which one moved.
+  # Raster styles that rfp ships and no template uses. Redundant against the
+  # positive pins above and kept as the named regression. The vendoring script
+  # prints the whole list it skips.
   expect_false(any(c("airphoto_gray", "dem_hillshade", "dem_turbo") %in%
                      idx$layer_key))
 })
@@ -110,7 +110,7 @@ test_that("every QML is a QGIS style document with no source binding", {
   expect_equal(length(bound), 0,
                info = paste("Source-bound:", paste(bound, collapse = ", ")))
 
-  # The absence check above passes on all 60 files and would keep passing
+  # The absence check above passes on every file and would keep passing
   # through an internal issue-class regression, where a source tag LEAKS IN rather
   # than a known one appearing. rfp's real assertion is positional — the style
   # block starts at <flags> — because the lift copies from the first non-source
