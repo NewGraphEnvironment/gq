@@ -14,7 +14,7 @@
 #
 # * <editable>, <labelOnTop>, <reuseLastValue> and the attribute table's
 #   <column type="field"> are NOT. They are a snapshot of every column QGIS once
-#   saw on the layer: 26 of the 53 vector files name fields there that their
+#   saw on the layer: 26 of the vector files name fields there that their
 #   roster lacks, 497 names in all (crossings_pscis_assessment alone, 70: the
 #   uppercase WHSE columns of an older source). The 4 dangling
 #   `fish_obsrvtn_pnt_distinct_id` tags #86 was filed for are in this class,

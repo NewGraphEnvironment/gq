@@ -39,8 +39,8 @@ classified line or polygon becomes a categorized renderer with one category
 per class; an unclassified one becomes a single-symbol renderer.
 }
 \details{
-For a layer gq ships a QML for, prefer \code{\link[=gq_style_qml]{gq_style_qml()}}: that file is what
-QGIS itself wrote, and carries what this function does not write (labels,
+For a layer gq ships a QML for, prefer \code{\link[=gq_style_qml]{gq_style_qml()}}: that file is
+QGIS's own format in full, and carries what this function does not write (labels,
 multi-layer symbols, casing, scale-dependent rendering). This function writes
 only what the registry holds, less those.
 

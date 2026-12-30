@@ -57,21 +57,23 @@ styles_rel <- function(row) {
 #' and this for anything that speaks to QGIS — Desktop, Mergin field projects,
 #' QGIS Server / QWC2, or a `layer_styles` table.
 #'
-#' Unlike every other gq export, this returns a **file path** rather than a list
-#' or a data frame. The QML is shipped as-is, byte-for-byte what QGIS wrote, so
+#' This returns a **file path** rather than a list or a data frame. The QML is
+#' shipped as-is, byte for byte as the upstream style store holds it, so
 #' handing back a path lets the caller copy it, read it, or write it into a
 #' `layer_styles` row without gq re-serializing it and introducing drift.
 #'
 #' Styles are shared across project templates unless a template genuinely
-#' diverges — measured upstream, 3 layers of 53 do. Passing `template` returns
+#' diverges — measured upstream, 3 layers do. Passing `template` returns
 #' that template's override when one exists and the shared style otherwise, so
 #' naming a valid template is always safe. An unknown template name errors
 #' rather than falling back, since a silent fallback would hand back the shared
 #' style on exactly the layers where an override exists because the shared one
 #' is wrong for that template.
 #'
-#' @param layer_key Layer key, as used by [gq_groups()] and the registry (e.g.
-#'   `"lake"`). See [gq_groups()] for the roster.
+#' @param layer_key Layer key (e.g. `"lake"`). A layer of the project templates
+#'   has the key [gq_groups()] and the registry use. The full roster, with the
+#'   styles no template layer uses, is `index.csv` in
+#'   `system.file("styles", package = "gq")`.
 #' @param template Optional project template (e.g. `"bcfishpass_mobile"`).
 #'   When supplied, a template-specific override wins over the shared style.
 #'   Must name a template [gq_templates()] knows. When `NULL` (default) the
@@ -129,7 +131,7 @@ gq_style_qml <- function(layer_key, template = NULL) {
         paste0(". Did you mean: ", paste(utils::head(near, 5), collapse = ", "),
                "?")
       } else {
-        ". See gq_groups() for keys, and note not every key has a QML."
+        ". See index.csv in system.file(\"styles\", package = \"gq\") for the keys."
       },
       call. = FALSE
     )
