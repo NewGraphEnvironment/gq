@@ -13,7 +13,7 @@
 #
 # The comparison is against inst/registry/template_groups.csv and
 # template_layers.csv, vendored from the templates by
-# data-raw/reg_extract_template_groups.R. gq is public and rfp is private, so CI
+# data-raw/reg_extract_template_groups.R. The template package is not installable from CI, so CI
 # can never read a .qgs -- the committed artifact is the shipped source of
 # truth, and test-vendored_currency.R is what checks it is still current.
 
@@ -35,7 +35,7 @@ tpl_declared_groups <- function(tbl, template) {
 #' Compare the two, returning every kind of divergence separately
 #'
 #' Order is compared on the INTERSECTION only. The two sets need not be equal --
-#' `Floodplain` sat in gq above `Basemap` before rfp shipped it, and gq
+#' `Floodplain` sat in gq above `Basemap` before the template package shipped it, and gq
 #' skips groups it draws nothing in (`template_group_exempt`) -- so an assertion
 #' needing equal sets would be undefined the moment gq exercises the freedom it
 #' is supposed to have. Relative order of what both sides carry is well-defined
@@ -56,7 +56,7 @@ compare_groups <- function(gq_order, tpl_order) {
 # which point the guard cannot fail and reads as diligence anyway.
 group_exempt <- c(
   "Basemap/Terrestrial Ecology" = paste(
-    "bcrestoration only, by rfp's decision: rfp declined to grow it in",
+    "bcrestoration only, by the template package's decision: it declined to grow it in",
     "bcfishpass, whose template carries none of its layers. groups.csv has no",
     "`template` column, so a subgroup declared once is declared for every",
     "template whose top-level group is declared, and gq cannot say",
@@ -77,8 +77,8 @@ group_exempt <- c(
 template_group_exempt <- c(
   "Project Specific" = paste(
     "holds Tracking, parameters_habitat_method and",
-    "parameters_habitat_thresholds -- the three tables rfp names as",
-    "'Non-spatial rfp-owned tables' (.rfp_audit_whitelist, rfp",
+    "parameters_habitat_thresholds -- the three tables the template package names as",
+    "'Non-spatial rfp-owned tables' (.rfp_audit_whitelist, the template package",
     "R/rfp-constants.R) -- plus the empty Field Data subgroup. Nothing there",
     "for a map to draw or order, so the three stay unregistered by decision",
     "(gq#73)."
@@ -170,7 +170,7 @@ test_that("each exemption is still needed", {
   # When the upstream change an entry waits on lands, this fails and tells you
   # to delete the entry -- rather than sitting here forever exempting a group
   # that stopped needing it. It fired for `Floodplain` and `Restoration` once
-  # the copy was re-vendored after rfp shipped both groups (gq#70).
+  # the copy was re-vendored after the template package shipped both groups (gq#70).
   tbl <- read_template_groups_csv()
   needed <- unique(unlist(lapply(templates, declared_not_present, tbl = tbl)))
   expect_setequal(setdiff(names(group_exempt), needed), character(0))
@@ -353,16 +353,16 @@ layer_exempt <- stats::setNames(character(0), character(0))
 # someone has to make rather than one nobody notices.
 layer_unregistered_exempt <- c(
   tracking = paste(
-    "rfp_tracking, the provenance table every source pass appends to; rfp",
+    "rfp_tracking, the provenance table every source pass appends to; the template package",
     "lists it as non-spatial in .rfp_audit_whitelist (R/rfp-constants.R).",
     "Nothing for a map to draw (gq#73)"
   ),
   parameters_habitat_method = paste(
-    "bcfishpass parameter table, non-spatial per rfp's .rfp_audit_whitelist.",
+    "bcfishpass parameter table, non-spatial per the template package's .rfp_audit_whitelist.",
     "Its QML is vendored for QGIS, which shows it as a table (gq#73)"
   ),
   parameters_habitat_thresholds = paste(
-    "bcfishpass parameter table, non-spatial per rfp's .rfp_audit_whitelist.",
+    "bcfishpass parameter table, non-spatial per the template package's .rfp_audit_whitelist.",
     "Its QML is vendored for QGIS, which shows it as a table (gq#73)"
   )
 )
@@ -556,6 +556,6 @@ test_that("a swapped pair inside a group is reported", {
 # --- drift against the live templates -----------------------------------------
 #
 # Moved to test-vendored_currency.R (gq#78), which rebuilds template_groups.csv
-# and template_layers.csv -- and the theme and form rosters -- from a live rfp
+# and template_layers.csv -- and the theme and form rosters -- from a live template-package
 # source and compares the files. Everything above reads the committed copies,
 # so it is only as current as the last re-vendor; that test is what says so.

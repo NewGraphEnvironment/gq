@@ -16,29 +16,15 @@ The name is a reference — it's all about style.
 |------|--------------|
 | `soul` | Parent ecosystem — conventions, skills (including `cartography` skill) |
 | `soul/skills/cartography` | Codified map-making patterns for tmap + mapgl + fwapg (consumer of gq styles) |
-| `sred` | R&D tracking (private) — experiment refs in machine-local memory |
 | infrastructure repo (private) | QWC2 deployment, geomapper, future OGC API Styles |
 | A nutrient-loading project | First consumer project (tmap watershed maps) |
 | All fish passage / restoration repos | Consumer projects (leaflet maps, QGIS projects) |
 | QWC2 (`qgis/qwc2`) | Browser-based viewer — serves `.qgs` via QGIS Server; gq extracts from same `.qgs` |
 
-## SRED Tracking
+## R&D cross-reference
 
-Tag SRED on **PRs only** (not issues or commits) so all commits stay in lineage and are discrete.
-
-PR body: `Relates to NewGraphEnvironment/sred#<N>`
-
-The experiment-number-to-issue mapping lives in **machine-local memory**
-(`sred-experiment-refs`), not here: this repo is public, so `CLAUDE.md` is
-world-readable on GitHub regardless of the pkgdown build stripping it from the
-docs site. The issue references are already public through merged PR bodies and
-resolve to nothing externally, since `sred` is private — the experiment
-*numbering* is claim structure, and that is what stays out. Check memory before
-writing a PR body.
-
-The repo was renamed `sred-2025-2026` → `sred`. Use `NewGraphEnvironment/sred#N`
-for anything new; older `sred-2025-2026#N` references in commit history were
-never rewritten because GitHub's redirect still resolves them.
+It goes on **PRs only**, in the body (not issues or commits), so all commits stay in lineage and
+are discrete. `/gh-pr-push` resolves the issue it names; the numbering is not kept in this repo.
 
 ## Architecture
 
@@ -216,7 +202,7 @@ only `form_pscis` and `form_fiss_site`, so folding the roster in would make
 layers nobody downloaded, which is the defect the composition guards exist to
 catch (gq#40, gq#64).
 
-The layer key derives from rfp's own rule — `normalize_layer_name(paste0(" Form ",
+The layer key derives from the template package's own rule — `normalize_layer_name(paste0(" Form ",
 label))` — and **not** from the `type` column. Those disagree:
 `monitoring_fish_passage` is labelled "Fish Passage Monitoring", so its key is
 `form_fish_passage_monitoring`, reversed. A type-derived key matches nothing, and
@@ -237,9 +223,9 @@ layer for layer, and the suite reports it if one moves. A theme governs only the
 layers it names — absence means unmanaged, not hidden.
 
 That justification used to be `High Detail - Crossings` showing 27 layers in
-bcfishpass and 0 in bcrestoration. The zero was rfp shipping the preset as a
+bcfishpass and 0 in bcrestoration. The zero was the template package shipping the preset as a
 **stub**, not a design, and pinning it as a test made a defect look deliberate
-for a release (gq#77, since repaired upstream in rfp). When a registry difference
+for a release (gq#77, since repaired upstream in the template package). When a registry difference
 is the *evidence* for a schema decision, check it is a decision.
 
 **Style resolvers:**
@@ -346,7 +332,7 @@ four `f_*` columns, and a NULL there leaves the layer unstyled.
 - `index.csv` — `layer_key,layer,template,scope,kind`, quoted (layer names carry
   commas and one begins with a space)
 
-Vendored from rfp's committed store by `data-raw/styles_vendor.R`. gq does not
+Vendored from the template package's committed store by `data-raw/styles_vendor.R`. gq does not
 lift QML from a `.qgs` itself: that boundary is positional rather than a filter,
 so the source-tag list must be complete rather than merely correct, and it is
 pinned upstream by a QGIS-container oracle. Two copies of that rule would be one
@@ -380,41 +366,41 @@ too many.
   `order` 1 on top and agreeing with the templates within a group, held by
   `test-template_drift.R` (gq#105); subgroup placement among layers is not expressible
   (gq#104). Quoted: the correct group name is `Roads,Railways,Pipelines`. This is the only
-  file carrying `source_type`, and that column is what decides whether rfp
+  file carrying `source_type`, and that column is what decides whether the template package
   downloads a layer at all — `rfp_project_create()` intersects it against
   `rfp_manifest_types()` minus `frozen` — membership in that vector is not on its
   own the rule, since `frozen` is in it and deliberately does not download — so
-  **a value rfp does not know is dropped silently**,
+  **a value the template package does not know is dropped silently**,
   with no error and no warning. That is not hypothetical: `local` and `wms` are
   dropped this way on every build today, and it is why gq cannot invent a
-  project-raster term ahead of rfp (gq#72). `habitat_lateral` is `aws` rather
+  project-raster term ahead of the template package (gq#72). `habitat_lateral` is `aws` rather
   than a new term for exactly that reason; it was `local` until gq#82, which is
-  what stopped rfp ever asking for it, so every project clipped the raster by
+  what stopped the template package ever asking for it, so every project clipped the raster by
   hand
 - `templates.csv` — which groups compose each QGIS project template, quoted
 - `template_groups.csv` — the group tree of each shipped `.qgs`, vendored by
   `data-raw/reg_extract_template_groups.R`. The witness `templates.csv` is
-  checked against; gq is public and rfp is private, so CI can never read a `.qgs`.
+  checked against; the `.qgs` files ship in a package gq's CI cannot install, so CI can never read one.
 - `template_layers.csv` — which group each layer sits in, per template, from the
   same walk (gq#68). `test-template_drift.R` holds every `groups.csv` layer to it,
   one way: a template layer gq does not register must be named as exempt.
 
   **A committed witness is only as current as its last re-vendor.** The drift tests
   read these copies, not the templates, so a frozen copy reports green for exactly
-  the drift it exists to catch: `template_groups.csv` sat two months behind rfp with
+  the drift it exists to catch: `template_groups.csv` sat two months behind the template package with
   the suite green (gq#70), and `themes.csv` before it (gq#77).
-  `test-vendored_currency.R` rebuilds the four vendored rosters from a live rfp
+  `test-vendored_currency.R` rebuilds the four vendored rosters from a live template-package
   source with the generator's own builder and writer (`R/utils_vendored.R`) and
   compares the files; the QML corpus keeps its own byte check in
-  `test-gq_style_qml.R` until rfp's open issue moves the store into gq. It runs only when `RFP_TEMPLATE_DIR` and `RFP_LOOKUPS_DIR` point at an
-  rfp checkout, never against an installed rfp, which is routinely behind. CI has
-  no rfp, so the check that runs on every change belongs in rfp's CI (gq#78).
+  `test-gq_style_qml.R` until the store moves into gq. It runs only when `RFP_TEMPLATE_DIR` and `RFP_LOOKUPS_DIR` point at a
+  checkout of the template package, never against an installed copy, which is routinely behind. CI has
+  no copy, so the check that runs on every change belongs in the template package's CI (gq#78).
 - `themes.csv` — per-layer visibility presets, keyed `template,theme,layer_key,visible`
   (232 rows, 9 template-theme pairs), extracted by `data-raw/reg_extract_themes.R`
-- `form_types.csv` — the Mergin form roster, vendored from rfp's
+- `form_types.csv` — the Mergin form roster, vendored from the template package's
   `inst/lookups/rfp_form_types.csv` by `data-raw/reg_extract_form_types.R`.
   Non-spatial child tables (`cabin_visit_pebble`, `edna_sample`, `tree_visit`) are excluded; `symbol` and
-  `color` are `NA` for a form rfp has registered but not styled
+  `color` are `NA` for a form the template package has registered but not styled
 - `xref_layers.csv` — prose cross-reference, read by humans not code: for a classified
   layer, the **database table** an alternative source was queried from (`name_table`,
   as `data-raw/neexdzii_kwa.R` queries it) and the column it classifies on, which is
@@ -449,7 +435,7 @@ The registry maps **layer names** to styles, not data sources to styles. The con
 - **Casing and overlay drawn** — the registry carries both (#103); no translator draws them yet
 - **leaflet translator** — `gq_leaflet_style()` for interactive bookdown maps
 - **ggplot2 translator** — `gq_ggplot_style()` for statistical plots
-- **QWC2 integration** — browser-based map viewer serving same `.qgs` projects via QGIS Server (sred#19). No style translation needed — QGIS Server renders natively. Complements Mergin Maps (field) and gq (reports).
+- **QWC2 integration** — browser-based map viewer serving same `.qgs` projects via QGIS Server. No style translation needed — QGIS Server renders natively. Complements Mergin Maps (field) and gq (reports).
 - **OGC API Styles** — serve styles via standard endpoint (infrastructure repo)
 
 ## Key Patterns
@@ -538,14 +524,14 @@ value was never checked against anything, adopt the other side's.
 classified, not by how many there are. Claiming another repo must change to match
 an accident is what turns one issue into twenty, and each one costs someone a
 judgement call they have no basis to make. On #66 this was the difference between
-one rfp issue carrying a table and a per-divergence queue.
+one upstream issue carrying a table and a per-divergence queue.
 
 **How to apply:** before writing a divergence into a cross-repo issue, ask what
 evidence produced *your* side's value. "Nobody ever checked" is not a position —
 change it. gq's Roads-before-Streams group order was unchecked drift, so the
 template's order was adopted; `Floodplain` above `Basemap` had a measurement
 behind it (46% of one land-cover change product is water-class, hidden by the
-waterbody fills), so it stood and rfp was asked to follow.
+waterbody fills), so it stood and the template package was asked to follow.
 
 State positions with a **location**. "Add group X" without one reproduces the bug
 where someone inserts it wherever they happen to be standing — which is the end

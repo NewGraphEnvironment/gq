@@ -1,8 +1,8 @@
-# Build and write the rosters gq vendors from rfp.
+# Build and write the rosters gq vendors from the template package.
 #
 # Each builder returns exactly the data.frame its data-raw/ generator writes,
 # and vendored_write() is the one writer. So the currency test
-# (tests/testthat/test-vendored_currency.R) can build from a live rfp source,
+# (tests/testthat/test-vendored_currency.R) can build from a live template-package source,
 # write to a tempfile, and compare it LINE BY LINE with the committed file: one
 # fact derived once, compared at the file rather than through a reader (gq#78).
 #
@@ -13,7 +13,7 @@
 # with nothing stale, and re-running the generator could not clear it.
 #
 # The QML corpus is not here. data-raw/styles_vendor.R copies files rather than
-# building a table, and test-gq_style_qml.R already compares bytes; rfp's
+# building a table, and test-gq_style_qml.R already compares bytes; the template package's
 # issue moving that store into gq drops that comparison once it lands.
 
 #' Group tree of each template, as template_groups.csv carries it
@@ -107,9 +107,9 @@ themes_build <- function(tpl_dir, templates, group_keys) {
 
 #' The spatial form roster, as form_types.csv carries it
 #'
-#' Reads rfp's `rfp_form_types.csv`. Non-spatial rows are child tables, not
-#' layers, and are dropped on `has_spatial`, the column rfp uses to mean it.
-#' The layer key derives from rfp's own rule, `paste0(" Form ", label)` through
+#' Reads the template package's `rfp_form_types.csv`. Non-spatial rows are child tables, not
+#' layers, and are dropped on `has_spatial`, the column the template package uses to mean it.
+#' The layer key derives from the template package's own rule, `paste0(" Form ", label)` through
 #' `normalize_layer_name()`, NOT from `type`: the two disagree (a type
 #' `monitoring_fish_passage` is labelled "Fish Passage Monitoring"), and a key
 #' built from the type is wrong there with nothing downstream to report it.
@@ -137,7 +137,7 @@ form_types_build <- function(path) {
 
   spatial <- types[types$has_spatial == "true", , drop = FALSE]
   if (nrow(spatial) == nrow(types)) {
-    stop("the has_spatial filter matched every row. Either rfp changed the ",
+    stop("the has_spatial filter matched every row. Either the template package changed the ",
          "column's vocabulary (it is the literal string \"true\", not a ",
          "logical), or every non-spatial form has legitimately been removed ",
          "upstream -- in which case delete this check rather than working ",
@@ -160,7 +160,7 @@ form_types_build <- function(path) {
   if (!any(layer_key != paste0("form_", spatial$type))) {
     stop("every derived key now equals paste0(\"form_\", type), so nothing in ",
          "this roster distinguishes the label rule from the type rule. Either ",
-         "rfp relabelled its forms, or the derivation regressed.",
+         "the template package relabelled its forms, or the derivation regressed.",
          call. = FALSE)
   }
 

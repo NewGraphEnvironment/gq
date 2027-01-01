@@ -1,4 +1,4 @@
-# Vendor the QGIS-native QML corpus from rfp into inst/styles/.
+# Vendor the QGIS-native QML corpus from the template package into inst/styles/.
 #
 # The registry (reg_main.json) is the cross-backend abstraction: it models what
 # tmap and mapgl can render, which is ~20 symbol properties of the up-to-73 a
@@ -11,21 +11,21 @@
 # both the source and style blocks, so filtering drops the style copy too),
 # which means the source-tag list has to be COMPLETE, not merely correct — one
 # missing tag and every later source tag leaks into the QML. That was an internal issue,
-# and it is pinned there by a QGIS-container oracle (rfp/inst/testdata/nodes/).
+# and it is pinned in the template package by a QGIS-container oracle (its inst/testdata/nodes/).
 # Mirroring the rule here would be two copies of something subtle that must
 # agree. gq vendors the committed artifact instead.
 #
 # Like reg_extract_restoration.R and reg_extract_themes.R, this is a DEV-ONLY /
-# build-time dependency on rfp — the committed corpus is the shipped source of
-# truth, and gq consumers never need rfp.
+# build-time dependency on the template package — the committed corpus is the shipped source of
+# truth, and gq consumers never need the template package.
 #
 #   Rscript data-raw/styles_vendor.R
 
 devtools::load_all()
 
-# `RFP_STYLES_DIR` points at inst/extdata/styles in an rfp SOURCE CHECKOUT, for
+# `RFP_STYLES_DIR` points at inst/extdata/styles in a SOURCE CHECKOUT of the template package, for
 # the case the corpus is vendored from styles that have not been released yet.
-# Without it system.file() resolves to the INSTALLED rfp, which is routinely
+# Without it system.file() resolves to the INSTALLED copy, which is routinely
 # behind. Same rationale as RFP_TEMPLATE_DIR in reg_extract_themes.R.
 src <- Sys.getenv("RFP_STYLES_DIR", "")
 if (nzchar(src)) {
@@ -37,13 +37,13 @@ if (nzchar(src)) {
   src <- system.file("extdata", "styles", package = "rfp")
   if (src == "") {
     stop(
-      "rfp not installed — needed only to regenerate this corpus. Install with ",
-      "pak::pak('NewGraphEnvironment/rfp'), or set RFP_STYLES_DIR to a ",
+      "the template package (the one system.file() names here) is not installed — needed only to regenerate this corpus. ",
+      "Install it, or set RFP_STYLES_DIR to a ",
       "checkout's inst/extdata/styles.",
       call. = FALSE
     )
   }
-  message("Using installed rfp ", as.character(utils::packageVersion("rfp")),
+  message("Using the installed template package ", as.character(utils::packageVersion("rfp")),
           ": ", src)
 }
 
@@ -65,18 +65,18 @@ idx <- utils::read.csv(file.path(src, "vector", "index.csv"),
 idx$layer_key <- normalize_layer_name(idx$layer)
 
 # gq keys the corpus with the SAME rule the registry and theme roster use, so a
-# caller holding a groups.csv key can reach the QML. rfp's filenames follow an
+# caller holding a groups.csv key can reach the QML. The template package's filenames follow an
 # independent rule, pinned by the `slugify()` helper in its
 # tests/testthat/test-rfp_qgs_style_store.R (the index's `slug` column must
-# equal it); the two agree on every current layer name, but nothing on rfp's
+# equal it); the two agree on every current layer name, but nothing on the template package's
 # side checks gq's rule. Refuse rather than vendor a file
 # under a key that will not resolve.
 drift <- idx[idx$layer_key != idx$slug, ]
 if (nrow(drift) > 0) {
   stop(
-    "normalize_layer_name() disagrees with the rfp slug on ", nrow(drift),
+    "normalize_layer_name() disagrees with the template package's slug on ", nrow(drift),
     " layer(s): ",
-    paste(sprintf("%s (gq %s / rfp %s)", drift$layer, drift$layer_key,
+    paste(sprintf("%s (gq %s / template package %s)", drift$layer, drift$layer_key,
                   drift$slug), collapse = "; "),
     "\nReconcile the two rules before vendoring.",
     call. = FALSE
@@ -95,7 +95,7 @@ if (nrow(dupes) > 0) {
 }
 
 # Where each vector style lives, both sides. scope "shared" sits flat; an
-# override sits under its template, which is how rfp records the 3 layers that
+# override sits under its template, which is how the template package records the 3 layers that
 # genuinely differ between the two templates.
 rel <- ifelse(
   idx$scope == "override",
@@ -143,11 +143,11 @@ if (length(stale) > 0) {
 # These carry no index.csv, so an earlier draft globbed the directories and
 # asserted each stem was slug-stable. That check catches an osm.trail, but it
 # cannot catch a stray file that IS slug-shaped — and two were already getting
-# through. Resolve against rfp's roster of what the templates actually contain,
+# through. Resolve against the template package's roster of what the templates actually contain,
 # which is the same "enumerate from a manifest" rule the vector side follows.
 #
-# The roster lives in rfp's data-raw, which is .Rbuildignore'd, so vendoring
-# needs a source checkout rather than an installed rfp. That is already true in
+# The roster lives in the template package's data-raw, which is .Rbuildignore'd, so vendoring
+# needs a source checkout rather than an installed copy. That is already true in
 # spirit — the installed copy is routinely behind — so require it outright
 # instead of silently emitting a different index depending on the path taken.
 roster_path <- file.path(dirname(dirname(dirname(src))),
@@ -180,7 +180,7 @@ unindexed <- do.call(rbind, lapply(c("raster", "services"), function(dir_name) {
          paste(basename(gone), collapse = ", "), call. = FALSE)
   }
 
-  # Reported rather than fatal: rfp legitimately ships raster styles the
+  # Reported rather than fatal: the template package legitimately ships raster styles the
   # templates do not use. The message below names them.
   #
   # The skip rule is absence from the template roster, NOT membership in
@@ -196,8 +196,8 @@ unindexed <- do.call(rbind, lapply(c("raster", "services"), function(dir_name) {
   # `grep -rl` across all 66 store QMLs). airphoto_gray is an ordinary <flags>
   # QML. None of the skipped styles is gq's to ship, for the roster reason above.
   #
-  # Why those two differ in shape is rfp's business, not gq's — nothing here
-  # reads it, and the skip rule above is the roster. rfp explains it in one
+  # Why those two differ in shape is the template package's business, not gq's — nothing here
+  # reads it, and the skip rule above is the roster. The template package explains it in one
   # sentence at R/rfp_qgs_style_set.R:522: they "carry it FIRST, because they
   # were exported under the old `order =` override". Read that, not a copy of it.
   #
@@ -206,10 +206,10 @@ unindexed <- do.call(rbind, lapply(c("raster", "services"), function(dir_name) {
   # backwards; then "authorship does not discriminate", inferred from nine
   # reference nodes that are ALL QGIS-authored and ALL <flags>, a sample with no
   # variation in the thing being tested; then authorship AS the cause, which
-  # habitat_lateral refutes — rfp lifted that one out of the templates itself and
+  # habitat_lateral refutes — the template package lifted that one out of the templates itself and
   # it opens with <flags>, so QGIS-authored implies <flags> and <flags> implies
-  # nothing. A causal claim about rfp is settled by reading rfp's own account of
-  # itself; re-measuring rfp's output cannot settle it, because the output is
+  # nothing. A causal claim about the template package is settled by reading its own account of
+  # itself; re-measuring its output cannot settle it, because the output is
   # what the claim is about. That rule is gq#92.
   extra <- setdiff(stem(Sys.glob(file.path(src, dir_name, "*.qml"))),
                    want$layer_key)
@@ -253,7 +253,7 @@ if (nrow(clash) > 0) {
        paste(unique(clash$layer_key), collapse = ", "), call. = FALSE)
 }
 
-# Every row is now named, so the guard that pins gq's key rule against rfp's
+# Every row is now named, so the guard that pins gq's key rule against the template package's
 # covers the whole corpus rather than the vector subset.
 if (any(is.na(corpus$layer))) {
   stop("Rows with no layer name: ",

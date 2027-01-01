@@ -1,4 +1,4 @@
-# The form roster is vendored from rfp, so every guard here is really asking one
+# The form roster is vendored from the template package, so every guard here is really asking one
 # question: did the vendoring preserve the thing gq keys on?
 #
 # The answer cannot come from re-running the derivation, because that is what is
@@ -53,7 +53,7 @@ test_that("the derived keys reproduce the keys QGIS produced", {
 
 test_that("the key comes from the label, not the type", {
   # The discriminating case, and the reason the derivation is not simply
-  # paste0("form_", type): rfp labels `monitoring_fish_passage` as "Fish Passage
+  # paste0("form_", type): the template package labels `monitoring_fish_passage` as "Fish Passage
   # Monitoring", so the key reverses the word order.
   #
   # A key built from the type column would be form_monitoring_fish_passage, and
@@ -69,7 +69,7 @@ test_that("the key comes from the label, not the type", {
 })
 
 test_that("the roster carries only spatial forms", {
-  # rfp registers non-spatial child tables in the same file --
+  # the template package registers non-spatial child tables in the same file --
   # cabin_visit_pebble has no geometry, a parent of cabin_visit, and is written
   # into the parent's GeoPackage. A layer roster must not carry it.
   f <- gq_form_types()
@@ -81,7 +81,7 @@ test_that("the roster carries only spatial forms", {
   expect_false(anyNA(f$geometry))
   expect_true(all(!is.na(f$geometry) & nzchar(f$geometry)))
   expect_false("form_cabin_pebbles" %in% f$layer_key)
-  # The two children added since (rfp 0.93.0), keyed by their labels.
+  # The two children added since (template package 0.93.0), keyed by their labels.
   expect_false(any(c("form_edna_samples", "form_tree_visits") %in% f$layer_key))
 
   # Premise: the parent IS present, so the exclusion is of the child

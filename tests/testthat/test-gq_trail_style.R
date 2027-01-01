@@ -1,10 +1,10 @@
 # Trail symbology in the registry (#41).
 #
-# The style is authored in rfp's `bcrestoration_mobile.qgs` and reaches here by
+# The style is authored in the template package's `bcrestoration_mobile.qgs` and reaches here by
 # extraction (`data-raw/reg_extract_restoration.R`), which is what that
-# script's header already describes: gq owns the canonical styles, rfp owns the
-# upstream project. So one authored artifact feeds three consumers - rfp styles
-# every project it creates from the project's own `.qgs`, rfp's vector writer
+# script's header already describes: gq owns the canonical styles, the template package owns the
+# upstream project. So one authored artifact feeds three consumers - the template package styles
+# every project it creates from the project's own `.qgs`, the template package's vector writer
 # has a style to apply, and this registry gives tmap and mapgl theirs.
 #
 # The route matters and is the reason these tests assert what they do. Until
@@ -87,9 +87,9 @@ test_that("trails are in both templates, in the roads group", {
   }
 })
 
-test_that("the source_layer matches what rfp downloads", {
+test_that("the source_layer matches what the template package downloads", {
   # `source_layer` is parsed from `layername=` in the template's datasource, and
-  # rfp's osm lookup is keyed by exactly that string. A mismatch means the
+  # the template package's osm lookup is keyed by exactly that string. A mismatch means the
   # project downloads a table the style never reaches.
   expect_equal(trail()$source_layer, "osm.trail")
   expect_match(trail()$source_layer, "^[a-z][a-z0-9_]*[.][a-z][a-z0-9_]*$")

@@ -1,23 +1,23 @@
-# gq's rfp-vendored rosters equal what rfp says now (gq#78).
+# gq's vendored rosters equal what the template package says now (gq#78).
 #
 # A guard that compares against a vendored copy cannot see the copy go stale:
 # test-template_drift.R read template_groups.csv while it sat frozen for two
 # months, green throughout (gq#70), and themes.csv held a stale answer for a
-# release the same way (gq#77). These checks rebuild each roster from a live rfp
+# release the same way (gq#77). These checks rebuild each roster from a live template-package
 # source with the generator's own builder and writer (R/utils_vendored.R) and
 # compare the FILE, line for line, with the committed one.
 #
-# Gated on the RFP_*_DIR variables ONLY, with no fallback to an installed rfp:
-# an installed rfp is routinely behind the checkout a roster was vendored from,
+# Gated on the RFP_*_DIR variables ONLY, with no fallback to an installed copy:
+# an installed copy is routinely behind the checkout a roster was vendored from,
 # so comparing against it fails falsely on any machine with an old install. A
-# skip is not a pass -- CI never has rfp, since gq is public and rfp private --
-# so detection belongs in rfp's CI, which can clone gq with no credential.
+# skip is not a pass -- CI never has the template package --
+# so detection belongs in the template package's CI, which can clone gq with no credential.
 #
-#   RFP_TEMPLATE_DIR=<rfp>/inst/templates RFP_LOOKUPS_DIR=<rfp>/inst/lookups \
+#   RFP_TEMPLATE_DIR=<checkout>/inst/templates RFP_LOOKUPS_DIR=<checkout>/inst/lookups \
 #     Rscript -e 'devtools::test(filter = "vendored_currency")'
 #
 # The QML corpus is vendored too, beside these four rosters, and its byte
-# comparison stays in test-gq_style_qml.R: rfp's open issue moving the store
+# comparison stays in test-gq_style_qml.R: the open issue moving the store
 # into gq drops that comparison, so moving it here first would be work done
 # twice.
 
@@ -25,7 +25,7 @@ templates <- c("bcfishpass_mobile", "bcrestoration_mobile")
 
 rfp_source <- function(var) {
   d <- Sys.getenv(var, "")
-  testthat::skip_if(!nzchar(d), paste0(var, " unset: no rfp source to compare against"))
+  testthat::skip_if(!nzchar(d), paste0(var, " unset: no template-package source to compare against"))
   testthat::skip_if_not(dir.exists(d), paste0(var, " does not exist: ", d))
   d
 }
@@ -88,7 +88,7 @@ test_that("reg_qgis_restoration.json is what the restoration template says now",
 })
 
 
-test_that("form_types.csv is what rfp's form roster says now", {
+test_that("form_types.csv is what the template package's form roster says now", {
   dir <- rfp_source("RFP_LOOKUPS_DIR")
   r <- roster_lines(form_types_build(file.path(dir, "rfp_form_types.csv")),
                     "form_types.csv", quote = TRUE)
@@ -99,7 +99,7 @@ test_that("form_types.csv is what rfp's form roster says now", {
 
 # --- the alarm has been seen to fire ------------------------------------------
 #
-# The live checks skip everywhere rfp is absent, so the comparison they make is
+# The live checks skip everywhere the template package is absent, so the comparison they make is
 # shown failing here, on a committed fixture, where it always runs.
 
 test_that("a switched layer in a map theme is reported", {
@@ -141,7 +141,7 @@ test_that("a theme naming a layer groups.csv lacks is refused", {
 test_that("the form builder refuses a roster it cannot represent", {
   dir <- withr::local_tempdir()
   f <- file.path(dir, "rfp_form_types.csv")
-  # rfp's header at 0.93.0; the builder reads columns by name.
+  # the template package's header at 0.93.0; the builder reads columns by name.
   hdr <- paste0("type,description,label,template_source,schema_source,",
                 "geometry,symbol,color,label_expression,has_spatial,parent")
 

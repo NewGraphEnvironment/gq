@@ -1,6 +1,6 @@
 # Every QML in the corpus is consistent with its own field roster (gq#86 tier 1).
 #
-# The byte-identity check in test-gq_style_qml.R catches gq falling behind rfp.
+# The byte-identity check in test-gq_style_qml.R catches gq falling behind the template package.
 # It cannot catch a file both stores agree on, and bcfishobs shipped references
 # to a column its table no longer has with that check green. This one needs no
 # database: it holds each file's field references to the roster the same file
@@ -19,7 +19,7 @@
 #   uppercase WHSE columns of an older source). The 4 dangling
 #   `fish_obsrvtn_pnt_distinct_id` tags #86 was filed for are in this class,
 #   so no rule over these tags can single them out. They are left to the store
-#   cleanup in rfp's issue moving the store into gq, not refused here.
+#   cleanup in the issue moving the store into gq, not refused here.
 #
 # * An expression -- previewExpression, a label fieldName, a renderer attr --
 #   may name a real column the style configures no widget for. The roster is a

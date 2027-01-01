@@ -6,12 +6,12 @@
 # has, two the templates have that gq never declared, and four names that differ
 # by case or separator (gq#66).
 #
-# The source `.qgs` files live in the private `rfp` package, and gq is public, so
-# CI can never read one. Same answer as the QML corpus and the theme roster: a
-# DEV-ONLY / build-time dependency on rfp, with the committed CSV as the shipped
+# The source `.qgs` files live in the template package (`rfp`), which gq's CI
+# cannot install, so CI can never read one. Same answer as the QML corpus and the theme roster: a
+# DEV-ONLY / build-time dependency on the template package, with the committed CSV as the shipped
 # source of truth. Structural guards run against the committed file everywhere;
 # the live comparison, test-vendored_currency.R, runs only when RFP_TEMPLATE_DIR
-# points at an rfp checkout (gq#78).
+# points at a checkout of the template package (gq#78).
 #
 # This script also writes template_layers.csv, the same walk's layer rows
 # (gq#68).
@@ -19,7 +19,7 @@
 # Run after the templates change:
 #   Rscript data-raw/reg_extract_template_groups.R
 #
-# Provenance note: the rfp version used is printed on each run and recorded in
+# Provenance note: the template package version used is printed on each run and recorded in
 # the commit message rather than in the CSV. read.csv() sets comment.char = "",
 # so a leading "#" line would have to be parsed around by every reader.
 
@@ -27,9 +27,9 @@ devtools::load_all()
 
 templates <- c("bcfishpass_mobile", "bcrestoration_mobile")
 
-# `RFP_TEMPLATE_DIR` points at inst/templates in an rfp SOURCE CHECKOUT, for the
+# `RFP_TEMPLATE_DIR` points at inst/templates in a SOURCE CHECKOUT of the template package, for the
 # case the table is regenerated against a tree that has not been released yet.
-# Without it system.file() resolves to the INSTALLED rfp, which is routinely
+# Without it system.file() resolves to the INSTALLED copy, which is routinely
 # behind — the same trap reg_extract_themes.R documents, where installed 0.25.1
 # and a 0.30.1 checkout disagree about the same template.
 tpl_dir <- Sys.getenv("RFP_TEMPLATE_DIR", "")
@@ -42,13 +42,13 @@ if (nzchar(tpl_dir)) {
   tpl_dir <- system.file("templates", package = "rfp")
   if (tpl_dir == "") {
     stop(
-      "rfp not installed — needed only to regenerate this table. Install with ",
-      "pak::pak('NewGraphEnvironment/rfp'), or set RFP_TEMPLATE_DIR to a ",
+      "the template package (the one system.file() names here) is not installed — needed only to regenerate this table. ",
+      "Install it, or set RFP_TEMPLATE_DIR to a ",
       "checkout's inst/templates.",
       call. = FALSE
     )
   }
-  message("Using installed rfp ", as.character(utils::packageVersion("rfp")),
+  message("Using the installed template package ", as.character(utils::packageVersion("rfp")),
           ": ", tpl_dir)
 }
 

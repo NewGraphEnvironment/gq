@@ -60,7 +60,7 @@ test_that("all registry keys appear in groups.csv", {
   # Styles for products a script derives -- habitat comparisons, flood
   # scenarios, land-cover change -- are registry-only: no template carries
   # them, and a groups.csv row would give them a source_type, which is what
-  # makes rfp try to download a layer (#98, #67). Named one by one so a layer
+  # makes the template package try to download a layer (#98, #67). Named one by one so a layer
   # that merely forgot its row still fails.
   registry_only <- c(
     "habitat_rule_comparison", "habitat_expected_use",
@@ -179,7 +179,7 @@ test_that("a theme shipping in both templates agrees layer for layer", {
   # not necessarily a bug in either.
   #
   # So this is deliberately hard equality against an upstream free to diverge.
-  # If rfp legitimately gives one template different content under a shared
+  # If the template package legitimately gives one template different content under a shared
   # name, the right response is to EDIT this test and record why -- not to
   # delete it, and not to loosen it until it stops failing. Deleting it is how
   # the assertion it replaced came to pin a bug as a design.
@@ -202,7 +202,7 @@ test_that("a theme shipping in both templates agrees layer for layer", {
   shared <- Reduce(intersect, lapply(by_template, function(x) unique(x$theme)))
 
   # Pin the SET, not that it is non-empty. `expect_gt(length(shared), 0L)` would
-  # pass having compared one theme if rfp dropped the other three from a
+  # pass having compared one theme if the template package dropped the other three from a
   # template — a comparison over a shrunken set passes for almost nothing.
   expect_setequal(shared, c("High Detail - Crossings",
                             "Low Detail - Bull Trout Model",
@@ -273,7 +273,7 @@ test_that("the roster's shape is what the generator reports", {
   # truncated or empty roster passes every theme test above: the stub check
   # tapply()s over an empty frame and finds no stubs, which reads as health.
   #
-  # These move when rfp changes a template, and are meant to be re-pinned
+  # These move when the template package changes a template, and are meant to be re-pinned
   # deliberately when that happens -- not loosened until they stop failing.
   df <- gq_themes()
   expect_equal(nrow(df), 232L)

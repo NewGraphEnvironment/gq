@@ -1,9 +1,9 @@
 # Extract inst/registry/themes.csv from the QGIS templates.
 #
-# Provenance for the theme roster. The source `.qgs` files live in the private
-# `rfp` package (it ships the Mergin/QGIS field templates), so regenerating
-# requires rfp. This is a DEV-ONLY / build-time dependency — the committed CSV
-# is the shipped source of truth, and gq consumers never need rfp or the `.qgs`.
+# Provenance for the theme roster. The source `.qgs` files live in the template
+# package (`rfp`; it ships the Mergin/QGIS field templates), so regenerating
+# requires it. This is a DEV-ONLY / build-time dependency — the committed CSV
+# is the shipped source of truth, and gq consumers never need the template package or the `.qgs`.
 #
 # QGIS stores a map theme as a <visibility-preset> that enumerates
 # <layer id=... visible="0|1"/> per layer. Group state appears only in
@@ -18,7 +18,7 @@
 # Run after the templates change:
 #   Rscript data-raw/reg_extract_themes.R
 #
-# Run for gq#88, against rfp 0.76.0, after rfp re-saved the presets to
+# Run for gq#88, against the template package at 0.76.0, after it re-saved the presets to
 # carry the other three xyz basemaps and `Trails` present-and-off: 268 rows over
 # 9 template-theme pairs. Run for gq#100, against the upstream templates of that
 # time: byte-identical to that output. Last run against the upstream templates'
@@ -26,7 +26,7 @@
 # basemap listed off still drew on the phone): 232 rows over 9 template-theme
 # pairs.
 #
-# Provenance note: the rfp version used is printed on each run and recorded in
+# Provenance note: the template package version used is printed on each run and recorded in
 # the commit message rather than in the CSV. read.csv() sets comment.char = "",
 # so a leading "#" line would have to be parsed around by every reader.
 
@@ -34,9 +34,9 @@ devtools::load_all()
 
 templates <- c("bcfishpass_mobile", "bcrestoration_mobile")
 
-# `RFP_TEMPLATE_DIR` points at inst/templates in an rfp SOURCE CHECKOUT, for the
+# `RFP_TEMPLATE_DIR` points at inst/templates in a SOURCE CHECKOUT of the template package, for the
 # case the roster is regenerated against presets that have not been released
-# yet. Without it system.file() resolves to the INSTALLED rfp, which is
+# yet. Without it system.file() resolves to the INSTALLED copy, which is
 # routinely behind — and the two disagree: the installed 0.25.1 and a 0.30.1
 # checkout report different visible-counts for the same theme, so a test
 # asserting a count against "whatever is installed" pins an undeclared
@@ -51,13 +51,13 @@ if (nzchar(tpl_dir)) {
   tpl_dir <- system.file("templates", package = "rfp")
   if (tpl_dir == "") {
     stop(
-      "rfp not installed — needed only to regenerate this roster. Install with ",
-      "pak::pak('NewGraphEnvironment/rfp'), or set RFP_TEMPLATE_DIR to a ",
+      "the template package (the one system.file() names here) is not installed — needed only to regenerate this roster. ",
+      "Install it, or set RFP_TEMPLATE_DIR to a ",
       "checkout's inst/templates.",
       call. = FALSE
     )
   }
-  message("Using installed rfp ", as.character(utils::packageVersion("rfp")),
+  message("Using the installed template package ", as.character(utils::packageVersion("rfp")),
           ": ", tpl_dir)
 }
 

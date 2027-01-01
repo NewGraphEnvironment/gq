@@ -76,18 +76,18 @@ test_that("every layer that needs a source to fetch from has one", {
   re_file <- "^[a-z][a-z0-9_]*\\.(tif|tiff)$"
   re_file_ext <- "\\.(tif|tiff|gpkg|fgb|shp|zip|vrt|json|csv|laz|pmtiles)$"
 
-  # rfp fetches this one with `rio mask` straight off /vsicurl/ and writes a
+  # the template package fetches this one with `rio mask` straight off /vsicurl/ and writes a
   # standalone .tif beside the project rather than a GeoPackage table -- its
   # own sentinel, `RFP-LOADED-FILE:`, in inst/scripts/rfp_source_aws.sh.
   # There is no schema to qualify it with.
   #
   # The real constraint is NARROWER than "is a file", and adding a second row
-  # here is not enough to make one work. rfp hardcodes this exact string three
+  # here is not enough to make one work. The template package hardcodes this exact string three
   # times -- the `has_source "habitat_lateral.tif"` gate, the `rio mask` call,
   # and the `SPECIALS` skip list (inst/scripts/rfp_source_aws.sh:138,153,169),
   # plus `.rfp_file_entries` on the R side. A second `.tif` row would pass
   # everything here, fall through to the generic loop, and be fetched as
-  # `<name>.tif.fgb.zip` -> 404. Check rfp's SPECIALS before adding one.
+  # `<name>.tif.fgb.zip` -> 404. Check the template package's SPECIALS before adding one.
   # When gq#72 gives rasters their own source_type this list empties. Spell the
   # empty form `stats::setNames(character(0), character(0))`, NOT `character(0)`
   # -- `names(character(0))` is NULL and expect_setequal() REFUSES a NULL, so
@@ -110,7 +110,7 @@ test_that("every layer that needs a source to fetch from has one", {
   # be needed" half under local_exempt below.
   #
   # `re_table` is deliberately lowercase-only. Every source_layer is lowercase
-  # today and rfp lowercases on write, but the BC catalogue publishes these as
+  # today and the template package lowercases on write, but the BC catalogue publishes these as
   # `WHSE_BASEMAPPING.TRANSPORT_LINE` -- so someone pasting a catalogue name
   # gets a red suite, and `info` is what tells them why rather than printing a
   # bare layer key.
@@ -151,8 +151,8 @@ test_that("every layer that needs a source to fetch from has one", {
 })
 
 test_that("the three aws rows gq#82 settled still say what was decided", {
-  # gq's registry is what rfp REQUESTS from the newgraph bucket -- not
-  # rfp/inst/lookups/rfp_source_aws.txt, which is only the gq-absent fallback.
+  # gq's registry is what the template package REQUESTS from the newgraph bucket -- not
+  # inst/lookups/rfp_source_aws.txt, which is only the gq-absent fallback.
   # rfp_project_create() -> rfp_project_layers() -> gq::gq_template_layers(),
   # and the aws source_layers go straight into RFP_SOURCES. So a wrong value
   # here is a failed download on every project build, reported as one line in a
@@ -176,12 +176,12 @@ test_that("the three aws rows gq#82 settled still say what was decided", {
   expect_equal(hl$source_type, "aws")
   expect_equal(hl$source_layer, "habitat_lateral.tif")
 
-  # Renamed upstream. db_newgraph/jobs/dump_weekly writes
+  # Renamed upstream. The weekly database dump writes
   # bcfishobs.observations.fgb.zip from `select * from bcfishobs.observations`;
   # the old name 404s. Read from the producer rather than inferred from a
   # bucket listing.
   #
-  # rfp's templates carry the new name from v0.68.0, and reg_qgis_restoration.json
+  # the template package's templates carry the new name from v0.68.0, and reg_qgis_restoration.json
   # was re-extracted from v0.93.0 in #102, so the extract and the master agree
   # and no correction sits between them. This assertion is what turns a
   # re-extraction from an older template red.
@@ -191,7 +191,7 @@ test_that("the three aws rows gq#82 settled still say what was decided", {
 
   # Deliberately UNCHANGED, and this pin is NOT self-retiring like the two
   # above -- it will keep passing while the bucket keeps answering 404.
-  # Nothing stages it: no job on any db_newgraph branch uploads a dams object,
+  # Nothing stages it: no job in the repo that holds the weekly database dump, on any branch, uploads a dams object,
   # and the database calls the view bcfishpass.dams_vw. That is a staging gap,
   # and dropping the row here would hide it, since the project side assumes the
   # layer exists. Filed at an internal issue.
@@ -207,7 +207,7 @@ test_that("the three aws rows gq#82 settled still say what was decided", {
 
 test_that("the extract carries the renamed bcfishobs layer, so no correction is needed", {
   # Until #102, reg_build_main.R rewrote this source_layer on the way into the
-  # master, because the extracted transcript predated rfp v0.68.0's rename. The
+  # master, because the extracted transcript predated the rename in the template package's v0.68.0. The
   # transcript was re-extracted from v0.93.0 and the correction deleted. Pinned on
   # the EXTRACT, not only the master: a re-extraction from a pre-0.68 template
   # would bring the 404ing name back with nothing left to correct it.
