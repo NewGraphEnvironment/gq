@@ -1,11 +1,11 @@
 # Extract inst/registry/reg_qgis_restoration.json from the QGIS template.
 #
 # Provenance for the restoration source registry. The source `.qgs` lives in the
-# private `rfp` package (it ships the Mergin/QGIS field templates), so
-# regenerating requires rfp installed. This is a DEV-ONLY / build-time
+# template package (`rfp`; it ships the Mergin/QGIS field templates), so
+# regenerating requires it installed. This is a DEV-ONLY / build-time
 # dependency — the committed JSON is the shipped source of truth, and gq
-# consumers (tmap, mapgl, link) never need rfp or the `.qgs`. That decoupling is
-# the point: gq owns the canonical styles; rfp owns the upstream project.
+# consumers (tmap, mapgl, link) never need the template package or the `.qgs`. That decoupling is
+# the point: gq owns the canonical styles; the template package owns the upstream project.
 #
 # Last extracted 2026-11-28 from the template repo's change after v0.99.0 that
 # adds the two park layers and drops the stream styles' data-defined colour,
@@ -23,9 +23,9 @@
 
 devtools::load_all()
 
-# `RFP_TEMPLATE` points at a template in an rfp SOURCE CHECKOUT, for the case
+# `RFP_TEMPLATE` points at a template in a SOURCE CHECKOUT of the template package, for the case
 # this registry is regenerated against a style that has not been released yet.
-# Without it `system.file()` resolves to the INSTALLED rfp, which is routinely
+# Without it `system.file()` resolves to the INSTALLED copy, which is routinely
 # behind: when the trail style was added the installed copy was three releases
 # old and its template carried no trail layer at all, so the extraction would
 # have silently produced a registry missing the very layer it was run for.
@@ -39,12 +39,12 @@ if (nzchar(qgs)) {
   qgs <- system.file("templates", "bcrestoration_mobile.qgs", package = "rfp")
   if (qgs == "") {
     stop(
-      "rfp not installed — needed only to regenerate this registry. Install with ",
-      "pak::pak('NewGraphEnvironment/rfp'), or set RFP_TEMPLATE to a checkout.",
+      "the template package (the one system.file() names here) is not installed — needed only to regenerate this registry. ",
+      "Install it, or set RFP_TEMPLATE to a checkout.",
       call. = FALSE
     )
   }
-  message("Using installed rfp ", as.character(utils::packageVersion("rfp")),
+  message("Using the installed template package ", as.character(utils::packageVersion("rfp")),
           ": ", qgs)
 }
 

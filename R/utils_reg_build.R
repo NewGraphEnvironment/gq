@@ -33,7 +33,7 @@ reg_access_labels_correct <- function(master) {
   # `REAR` -> "Rearing" are correct, as is every token2 status.
   #
   # This is not a gq defect. The bug is authored in qgis/bcfishpass_30k.qlr,
-  # reaches gq through the rfp .qgs templates, and `gq_qgs_extract()` copies the
+  # reaches gq through the template package's .qgs templates, and `gq_qgs_extract()` copies the
   # category label verbatim, which is the right behaviour. Tracked at source
   # in NewGraphEnvironment/bcfishpass#13, which carries the full class table.
   #
@@ -41,7 +41,7 @@ reg_access_labels_correct <- function(master) {
   # repos had each independently hand-rolled a token decoder to work around it,
   # which is precisely the duplication the registry exists to prevent.
   #
-  # DELETE THIS FUNCTION and its call once bcfishpass#13 lands and the rfp
+  # DELETE THIS FUNCTION and its call once bcfishpass#13 lands and the template package's
   # templates are regenerated. The guard below tells you when that has happened
   # -- it stops, rather than quietly correcting nothing and living here forever.
 
@@ -79,7 +79,7 @@ reg_access_labels_correct <- function(master) {
   if (n_corrected == 0L) {
     stop("No ACCESS labels needed correcting (", n_already_good,
          " already read 'Accessible; ').\n",
-         "  If bcfishpass#13 has landed and the rfp templates were regenerated, ",
+         "  If bcfishpass#13 has landed and the template package's templates were regenerated, ",
          "delete reg_access_labels_correct().\n",
          "  If it has not, the class keys have changed and this correction is ",
          "no longer finding them.",

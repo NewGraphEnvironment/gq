@@ -13,7 +13,7 @@ test_that("every index row resolves to a file", {
 })
 
 test_that("every file has an index row", {
-  # The direction rfp's own store guard does not walk, which is how
+  # The direction the template package's own store guard does not walk, which is how
   # vector/osm.trail.qml sat there unreachable. gq should not inherit the gap:
   # a shipped style nobody can resolve is dead weight at best and a stale
   # duplicate at worst.
@@ -36,19 +36,19 @@ test_that("index keys are the same normalization the registry uses", {
   # Covers EVERY row, which is the point. An earlier cut scoped past 9 rows the
   # vendoring script left unnamed — a guard silently narrowed to a subset gives
   # the same green signal while the rest drifts. Resolving those names against
-  # rfp's template roster is what let this cover the whole corpus.
+  # the template package's template roster is what let this cover the whole corpus.
   idx <- read_styles_index()
   expect_false(any(is.na(idx$layer)))
   expect_equal(normalize_layer_name(idx$layer), idx$layer_key)
 })
 
 test_that("the raster and service styles are only those the templates use", {
-  # rfp ships raster styles no template references; vendoring globbed the
-  # directory at first and took them, and resolves against rfp's roster now.
+  # the template package ships raster styles no template references; vendoring globbed the
+  # directory at first and took them, and resolves against the template package's roster now.
   #
   # This guard used to name the excluded styles — expect_false(any(c(
   # "dem_hillshade", "dem_turbo") %in% ...)). That is a NEGATIVE LITERAL SET, and
-  # it goes blind precisely as upstream grows: rfp later added airphoto_gray,
+  # it goes blind precisely as upstream grows: the template package later added airphoto_gray,
   # which no template uses either, the vendoring script's own message went from
   # two names to three, and this test could not see it because airphoto_gray was
   # not on a list written before it existed. Caught in #90, by reading the
@@ -63,7 +63,7 @@ test_that("the raster and service styles are only those the templates use", {
   # implying otherwise: a raster misfiled as kind = "vector" evades both pins,
   # and an unrecognised `kind` falls into neither partition. Neither is
   # reachable — `kind` is written by styles_vendor.R (hardcoded "vector" for
-  # index rows, derived from the directory otherwise), rfp's exporter walks
+  # index rows, derived from the directory otherwise), the template package's exporter walks
   # maplayer[@type='vector'] so a raster cannot enter vector/index.csv, and an
   # unknown kind hits styles_rel()'s stop() via the resolve-every-row test
   # above. Recorded because "cannot be outgrown" was the first wording and it
@@ -75,7 +75,7 @@ test_that("the raster and service styles are only those the templates use", {
     c("bing_aerial", "esri_satellite", "esri_world_topo",
       "fire_perimeters_current", "frep_rip2021_mar2022", "google_satellite")
   )
-  # Raster styles that rfp ships and no template uses. Redundant against the
+  # Raster styles that the template package ships and no template uses. Redundant against the
   # positive pins above and kept as the named regression. The vendoring script
   # prints the whole list it skips.
   expect_false(any(c("airphoto_gray", "dem_hillshade", "dem_turbo") %in%
@@ -88,7 +88,7 @@ test_that("no key is claimed twice for one template", {
 })
 
 test_that("every QML is a QGIS style document with no source binding", {
-  # Structural, and deliberately independent of rfp being installed — the
+  # Structural, and deliberately independent of the template package being installed — the
   # byte-identity guard below skips without it, so something has to hold the
   # line when it does. A style carrying <datasource> or <layername> would bind
   # the corpus to one project's data, which is the whole point of lifting it.
@@ -112,7 +112,7 @@ test_that("every QML is a QGIS style document with no source binding", {
 
   # The absence check above passes on every file and would keep passing
   # through an internal issue-class regression, where a source tag LEAKS IN rather
-  # than a known one appearing. rfp's real assertion is positional — the style
+  # than a known one appearing. The template package's real assertion is positional — the style
   # block starts at <flags> — because the lift copies from the first non-source
   # tag to the end, so anything left over shows up as a different first child.
   # That is the guard with teeth; the absence check alone is close to vacuous.
@@ -195,12 +195,12 @@ test_that("gq_style_qml rejects malformed arguments", {
 
 # --- drift against the upstream store ----------------------------------------
 
-test_that("the vendored corpus is byte-identical to rfp's", {
-  # The drift guard proper. Skipped wherever rfp is absent, which is most
+test_that("the vendored corpus is byte-identical to the template package's", {
+  # The drift guard proper. Skipped wherever the template package is absent, which is most
   # installs — hence the structural assertions above, which always run.
   #
   # RFP_STYLES_DIR first, for the same reason data-raw/styles_vendor.R takes it:
-  # system.file() resolves to the INSTALLED rfp, which is routinely behind the
+  # system.file() resolves to the INSTALLED copy, which is routinely behind the
   # checkout the corpus was vendored from. Measured here — installed 0.25.1
   # carries 3 raster QMLs and no store at all, while the 0.30.1 checkout carries
   # 62. Comparing against whatever happens to be installed pins an undeclared
@@ -210,9 +210,9 @@ test_that("the vendored corpus is byte-identical to rfp's", {
     skip_if_not_installed("rfp")
     src <- system.file("extdata", "styles", package = "rfp")
   }
-  skip_if(src == "" || !dir.exists(src), "no rfp style store to compare against")
+  skip_if(src == "" || !dir.exists(src), "no template-package style store to compare against")
   skip_if(!file.exists(file.path(src, "vector", "index.csv")),
-          "rfp store predates its index - nothing to compare")
+          "the template package's store predates its index - nothing to compare")
 
   idx <- read_styles_index()
   differing <- character(0)

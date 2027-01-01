@@ -3,7 +3,7 @@
 # Nothing reads this file in code; it tells a person which `field =` to pass
 # when data comes from somewhere other than the registry's own source. Each row
 # names the DATABASE table the bundled data was queried from
-# (data-raw/neexdzii_kwa.R), not an object in the bucket rfp downloads: #84
+# (data-raw/neexdzii_kwa.R), not an object in the bucket the template package downloads: #84
 # compared `bcfishpass.crossings` with the bucket, found a 404, and was
 # comparing the wrong artifact. What can drift is checked here.
 

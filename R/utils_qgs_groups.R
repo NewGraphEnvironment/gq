@@ -22,11 +22,11 @@
 #' why a group appended at the end of the tree renders beneath the opaque raster
 #' basemap and disappears.
 #'
-#' `order` indexes group **and** layer siblings together, for the reason rfp's
-#' `data-raw/qgs/extract_roster.R` gives: indexing groups alone cannot place a
+#' `order` indexes group **and** layer siblings together, for the reason the template package's
+#' own roster script gives: indexing groups alone cannot place a
 #' subgroup among the layers it sits between.
 #'
-#' The reason is shared; the **values are not comparable**. rfp indexes every
+#' The reason is shared; the **values are not comparable**. The template package indexes every
 #' element child, including the `<customproperties>` every node carries, so its
 #' roster reads `Forms` at 2 and `Base - misc` at 11 where this reads 1 and 10.
 #' Only relative order carries across the two artifacts.
