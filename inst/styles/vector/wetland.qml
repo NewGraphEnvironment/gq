@@ -916,7 +916,7 @@ def my_form_open(dialog, layer, feature):
   </reuseLastValue>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"waterbody_poly_id"</previewExpression>
+  <previewExpression>coalesce(nullif("gnis_name_1", ''), 'Wetland')</previewExpression>
   <mapTip/>
   <layerGeometryType>2</layerGeometryType>
 </qgis>

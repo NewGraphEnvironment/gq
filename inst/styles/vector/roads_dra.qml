@@ -1816,7 +1816,7 @@ def my_form_open(dialog, layer, feature):
   <reuseLastValue/>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"structured_name_1_id"</previewExpression>
+  <previewExpression>coalesce(nullif("structured_name_1", ''), nullif("transport_line_type_description", ''), 'Road or trail')</previewExpression>
   <mapTip/>
   <layerGeometryType>1</layerGeometryType>
 </qgis>

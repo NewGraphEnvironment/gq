@@ -451,7 +451,7 @@ def my_form_open(dialog, layer, feature):
   </reuseLastValue>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"array_to_string"</previewExpression>
+  <previewExpression>coalesce(nullif("client_name", ''), nullif("forest_file_id", ''), 'No range tenure')</previewExpression>
   <mapTip/>
   <layerGeometryType>2</layerGeometryType>
 </qgis>
