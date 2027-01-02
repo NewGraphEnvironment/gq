@@ -503,7 +503,7 @@ def my_form_open(dialog, layer, feature):
   <reuseLastValue/>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"IR_NAME"</previewExpression>
+  <previewExpression>coalesce(nullif("english_name", ''), 'First Nation reserve')</previewExpression>
   <mapTip/>
   <layerGeometryType>2</layerGeometryType>
 </qgis>

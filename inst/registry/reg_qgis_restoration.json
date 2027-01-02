@@ -254,7 +254,7 @@
         "opacity": 0.161
       },
       "label": {
-        "field": "protected_lands_name",
+        "field": "conservancy_area_name",
         "font": "Courier",
         "size": 8,
         "color": "#639b5f",

@@ -1,3 +1,8 @@
+# gq (development version)
+
+- A tap in QGIS or Mergin Maps shows words on eight styles of `gq_style_qml()`, re-vendored from the upstream style store: `conservancy`, `first_nation_reserve`, `range_tenure` (its override too), `roads_dra`, `tracking`, `utm_zones`, `fire_severity` and `wetland`. Five named a column their layer does not hold and three the record's id, so a tap showed a number.
+- The `conservancy` label reads `conservancy_area_name`, the column the layer holds, in `reg_main.json` and the restoration registry. It read `protected_lands_name`, which the layer does not hold, so a label drawn from the registry had nothing to show.
+
 # gq 0.26.0
 
 - `gq_style_qml()` returns two more QGIS styles (#133). `fire_perimeters_offline` is for the province's current fire perimeters held as a local layer: a fire marked `Out` is a thin grey outline and every other fire is red, one with an unknown or missing status included. `dem_steep_identify` is a polygon style that draws nothing, laid over a terrain-class raster so a tap finds a feature to describe.

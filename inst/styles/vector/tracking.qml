@@ -275,6 +275,6 @@
   <reuseLastValue/>
   <dataDefinedFieldProperties/>
   <widgets/>
-  <previewExpression>"description"</previewExpression>
+  <previewExpression>coalesce(nullif("content", ''), 'Layer not recorded') || ', loaded ' || coalesce(nullif("timestamp", ''), 'at a time not recorded')</previewExpression>
   <mapTip/>
 </qgis>

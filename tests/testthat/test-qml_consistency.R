@@ -90,11 +90,8 @@ qml_consistency <- function(path) {
 # table to settle. A real column with no widget is legal; a dead one is not.
 undecidable_pinned <- c(
   "bcfishobs_fiss_fish_observations.qml:species_name",
-  "conservancy.qml:protected_lands_name",
-  "first_nation_reserve.qml:IR_NAME",
   "national_park.qml:english_name",
-  "old_growth_management_areas.qml:associated_act_name",
-  "roads_dra.qml:structured_name_1_id"
+  "old_growth_management_areas.qml:associated_act_name"
 )
 
 

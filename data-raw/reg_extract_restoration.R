@@ -7,9 +7,11 @@
 # consumers (tmap, mapgl, link) never need the template package or the `.qgs`. That decoupling is
 # the point: gq owns the canonical styles; the template package owns the upstream project.
 #
-# Last extracted 2026-11-28 from the template repo's change after v0.99.0 that
-# adds the two park layers and drops the stream styles' data-defined colour,
-# before that change merged upstream; earlier, from v0.94.0+3 after the
+# Last extracted 2027-01-02 from the template repo's change after v0.133.0 that
+# points conservancy's label at the column its layer holds, before that change
+# merged upstream; earlier, 2026-11-28, from the change after v0.99.0 that adds
+# the two park layers and drops the stream styles' data-defined colour, and from
+# v0.94.0+3 after the
 # extractor learned label fields, casing, overlay and layer opacity (#103).
 # The version lives here and in the
 # commit message, never in the JSON: the extractor writes only name, version and
