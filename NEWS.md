@@ -1,7 +1,8 @@
-# gq (development version)
+# gq 0.26.1
 
 - A tap in QGIS or Mergin Maps shows words on eight styles of `gq_style_qml()`, re-vendored from the upstream style store: `conservancy`, `first_nation_reserve`, `range_tenure` (its override too), `roads_dra`, `tracking`, `utm_zones`, `fire_severity` and `wetland`. Five named a column their layer does not hold and three the record's id, so a tap showed a number.
 - The `conservancy` label reads `conservancy_area_name`, the column the layer holds, in `reg_main.json` and the restoration registry. It read `protected_lands_name`, which the layer does not hold, so a label drawn from the registry had nothing to show.
+- The descriptions on the `gq_form_types()` help page are tightened.
 
 # gq 0.26.0
 
