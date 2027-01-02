@@ -1,6 +1,6 @@
 # Changelog
 
-## gq (development version)
+## gq 0.26.1
 
 - A tap in QGIS or Mergin Maps shows words on eight styles of
   [`gq_style_qml()`](https://newgraphenvironment.github.io/gq/reference/gq_style_qml.md),
@@ -13,6 +13,9 @@
   layer holds, in `reg_main.json` and the restoration registry. It read
   `protected_lands_name`, which the layer does not hold, so a label
   drawn from the registry had nothing to show.
+- The descriptions on the
+  [`gq_form_types()`](https://newgraphenvironment.github.io/gq/reference/gq_form_types.md)
+  help page are tightened.
 
 ## gq 0.26.0
 
